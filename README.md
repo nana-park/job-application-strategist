@@ -47,3 +47,8 @@ The screenshot shows the public home page without unlocked personal materials; `
 NAVER logo: https://www.navercorp.com/img/common/logo.svg (official corporate site stylesheet, checked 2026-11-12).
 
 Kakao Pay logo: https://opening-attachments.greetinghr.com/2024-01-29/e0bfa911-92d7-4d67-8add-ec3f680e6897/BI_recruit.png (official careers page logo, checked 2026-12-03).
+
+### Brand artwork correction (2026-12-03)
+
+- NAVER: official primary green Logotype_Green.svg, preserved unmodified from https://static-homepage.pstatic.net/cdn-static/naver/download/NaverBrand_Resource.zip ; guide: https://navercorp.com/company/brandGuide . Replaces the black header variant.
+- Kakao Pay: official payment_icon_yellow_large.png, preserved unmodified from the logo download at https://partner.kakaopay.com/partner/online/guide/payment-method . Replaces the incorrect pay recruit artwork. Yellow background is part of the official asset.
