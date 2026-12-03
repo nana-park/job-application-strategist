@@ -45,3 +45,5 @@ Serve the repository root with a static HTTP server for local use. GitHub Pages 
 The screenshot shows the public home page without unlocked personal materials; `synthetic` and `demo` pages under `tools/` use synthetic data and public test keys.
 
 NAVER logo: https://www.navercorp.com/img/common/logo.svg (official corporate site stylesheet, checked 2026-11-12).
+
+Kakao Pay logo: https://opening-attachments.greetinghr.com/2024-01-29/e0bfa911-92d7-4d67-8add-ec3f680e6897/BI_recruit.png (official careers page logo, checked 2026-12-03).
