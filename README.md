@@ -52,3 +52,5 @@ Kakao Pay logo: https://opening-attachments.greetinghr.com/2024-01-29/e0bfa911-9
 
 - NAVER: official primary green Logotype_Green.svg, preserved unmodified from https://static-homepage.pstatic.net/cdn-static/naver/download/NaverBrand_Resource.zip ; guide: https://navercorp.com/company/brandGuide . Replaces the black header variant.
 - Kakao Pay: official payment_icon_yellow_large.png, preserved unmodified from the logo download at https://partner.kakaopay.com/partner/online/guide/payment-method . Replaces the incorrect pay recruit artwork. Yellow background is part of the official asset.
+
+KakaoBank logo: official Digital_Signature_Horizontal_Primary_Black.svg, unmodified from KakaoBank_BrandAsset_V2.0.zip at https://www.kakaobank.com/view/about/brand/resource (checked 2026-12-07). Card background uses official KakaoBank Yellow #FFE300.
