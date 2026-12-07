@@ -1,0 +1,208 @@
+<!-- offline-jd-analysis:bundle:v1 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>카카오뱅크 인증 서비스 기획자 JD 분석</title>
+<style>
+@font-face { font-family:Pretendard; src:url('../../../../../assets/fonts/PretendardVariable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+:root { --page:#fff; --surface:#f9fafb; --heading:#18181b; --body:#27272a; --muted:#71717a; --line:#e5e7eb; --radius:8px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; scroll-padding-top:88px; }
+body { margin:0; min-width:0; color:var(--body); background:var(--page); font:14px/1.65 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
+a { color:inherit; text-underline-offset:3px; }
+a,summary { cursor:pointer; }
+:focus-visible { outline:2px solid var(--heading); outline-offset:4px; }
+.skip-link { position:absolute; left:20px; top:-80px; padding:10px; background:white; }
+.skip-link:focus { top:8px; }
+.shell { max-width:1040px; margin:auto; padding:32px 32px 64px; }
+.back-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0 0 20px; font-size:13px; line-height:14px; font-weight:500; color:var(--muted); text-decoration:none; }
+.back-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+.back-link span { display:block; line-height:14px; }
+.back-link:hover { color:var(--heading); text-decoration:underline; }
+@media print { .back-link { display:none!important; } }
+.eyebrow,.meta,.references { color:var(--muted); font-size:12px; }
+.eyebrow { letter-spacing:.025em; font-weight:600; }
+h1,h2,h3 { color:var(--heading); font-weight:500; }
+h1 { margin:8px 0 12px; font-size:32px; line-height:1.35; letter-spacing:-.04em; }
+h2 { font-size:18px; line-height:1.4; margin:0 0 14px; letter-spacing:-.025em; }
+h3 { font-size:15px; margin:0 0 8px; line-height:1.5; }
+p { margin:0 0 10px; }
+p:last-child { margin-bottom:0; }
+.meta { display:flex; gap:6px 16px; flex-wrap:wrap; }
+.status { margin-top:12px; color:var(--muted); font-size:12px; }
+.lead { font-size:15px; line-height:1.75; margin-top:20px; max-width:850px; }
+.lead p + p { margin-top:8px; }
+section { margin-top:30px; }
+.cards { display:grid; grid-template-columns:1fr; gap:12px; }
+.card { border:1px solid var(--line); border-radius:var(--radius); padding:18px; min-width:0; }
+.qualifications { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.qualifications .cards { grid-template-columns:1fr; }
+.references { margin-top:10px; }
+details { border:1px solid var(--line); border-radius:var(--radius); margin:10px 0; }
+summary { padding:15px 18px; font-size:14px; font-weight:600; line-height:1.6; }
+summary::marker { color:var(--muted); }
+.detail-body { border-top:1px solid var(--line); padding:16px 18px 18px; }
+dl { margin:0; }
+dt { font-size:12px; color:var(--muted); font-weight:600; margin-top:14px; }
+dt:first-child { margin-top:0; }
+dd { margin:4px 0 0; }
+ul { padding-left:20px; margin:0 0 12px; }
+li { margin:6px 0; }
+.table-wrap { overflow-x:auto; max-width:100%; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td { border-bottom:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; min-width:110px; }
+th { background:var(--surface); font-weight:600; }
+.sources { font-size:13px; }
+.sources li { margin:12px 0; scroll-margin-top:20px; }
+[id] { scroll-margin-top:20px; }
+footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+@media (max-width:680px) {
+.shell { padding:20px 20px 40px; }
+h1 { font-size:28px; }
+.cards,.qualifications { grid-template-columns:1fr; }
+.qualifications { gap:0; }
+.card { padding:16px; }
+summary { padding:14px 16px; }
+.detail-body { padding:14px 16px 16px; }
+}
+@media print {
+body { font-size:10pt; }
+.shell { max-width:none; padding:0; }
+.back-link,.skip-link { display:none; }
+.cards,.qualifications { display:block; }
+.card { margin-bottom:10px; break-inside:avoid; }
+details > .detail-body { display:block!important; }
+details::details-content { display:block!important; content-visibility:visible!important; height:auto!important; }
+summary { list-style:none; }
+summary::marker { content:''; }
+.table-wrap { overflow:visible; }
+table { font-size:9pt; }
+th,td { min-width:0; }
+section,details { break-inside:auto; }
+h2,summary { break-after:avoid; }
+a { text-decoration:none; }
+}
+
+.original { color:var(--muted); font-size:13px; }
+.task-line { display:grid; grid-template-columns:70px 1fr; gap:12px; margin-top:8px; }
+.task-line dt,.task-line dd { margin:0; }
+.plain-list { list-style:none; padding:0; margin:0; }
+.plain-list li { margin:0 0 14px; }
+.muted { color:var(--muted); font-size:13px; }
+.application-row { display:grid; grid-template-columns:90px 1fr; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); }
+.application-row dt,.application-row dd { margin:0; }
+.source-url { display:block; font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.qualifications { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+/* Explicit semantic pairs keep both columns readable at narrow widths. */
+.competency-evidence { width:100%; table-layout:fixed; margin:14px 0 0; font-size:14px; }
+.competency-evidence th,.competency-evidence td { width:50%; min-width:0; padding:10px; overflow-wrap:anywhere; word-break:normal; vertical-align:top; }
+.competency-evidence th { font-size:13px; }
+.company-context .context-uncertainty { font-size:12px; }
+@media (max-width:680px) {
+.competency-evidence th,.competency-evidence td { padding:9px 8px; }
+}
+@media print { .competency-evidence { font-size:10pt; } }
+.tab-nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; padding: 12px 0; background: #fff; border-bottom: 1px solid var(--line); }
+.tab-nav a { display: inline-flex; flex: 1 1 160px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 20px; border: 1px solid transparent; border-radius: 999px; color: #71717a; background: white; font-size: 14px; font-weight: 600; letter-spacing: -.025em; line-height: 1.5; text-decoration: none; }
+.tab-nav a:hover { background: #f3f4f6; color: #18181b; }
+.tab-nav a[aria-selected="true"] { background: #000000; border-color: #000000; color: white; }
+.tab-nav a[aria-selected="true"]:hover { background: #2a2a2a; }
+.jd-panel[hidden] { display:none; }
+@media (max-width:680px) {
+.tab-nav { gap:8px; }
+html { scroll-padding-top:132px; }
+.tab-nav a { flex-basis:calc(50% - 8px); padding:8px 20px; font-size:13px; }
+}
+@media print {
+.tab-nav { display:none!important; }
+.jd-panel[hidden] { display:block!important; }
+}
+.posting-link { display:inline-flex; align-items:center; gap:6px; }
+.posting-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+/* Shared report header: canonical company-report spacing and typography. */
+.shell { max-width:1120px; margin:0 auto; padding:48px 40px 64px; }
+.cover { padding:0 0 24px; border-bottom:1px solid var(--line); }
+.cover .eyebrow { margin:0 0 12px; color:#a1a1aa; font-size:10px; font-weight:500; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; }
+.cover h1 { margin:0; color:var(--heading); font-family:Pretendard,Inter,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; font-size:32px; font-weight:500; line-height:1.3; letter-spacing:-.025em; }
+.cover .report-meta { display:grid; grid-template-columns:1fr .6fr; gap:24px; margin:12px 0 0; }
+.cover .report-meta div { min-width:0; }
+.cover .report-meta dt { margin:0 0 4px; color:#a1a1aa; font-size:10px; font-weight:400; letter-spacing:.05em; line-height:1.65; }
+.cover .report-meta dd { margin:0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.5; }
+.cover .header-note { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+@media(max-width:1023px) { .shell { padding:32px 24px 48px; } }
+@media(max-width:767px) { .shell { padding:24px 20px 40px; }.cover h1 { font-size:28px; }.cover .report-meta { grid-template-columns:1fr; gap:12px; } }
+@media print { .shell { max-width:none; padding:0; }.cover h1 { font-size:24pt; }.cover .report-meta { grid-template-columns:1fr .6fr; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 이동</a>
+<main class="shell" id="main">
+<a class="back-link" href="../../index.html" aria-label="공고별 지원 작업으로 돌아가기"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5"/></svg><span>뒤로</span></a>
+<nav class="tab-nav" aria-label="JD 상세 분석"><a id="tab-tasks" href="#tasks" data-tab="tasks">핵심업무</a><a id="tab-preferred" href="#preferred" data-tab="preferred">우대사항</a><a id="tab-application" href="#application" data-tab="application">지원정보</a><a id="tab-context" href="#context" data-tab="context">회사맥락</a></nav>
+<header class="cover">
+<p class="eyebrow">JD 분석</p>
+<h1>AI Native 인증 서비스 기획자 (채용연계형 인턴)</h1>
+<dl class="report-meta"><div><dt>회사</dt><dd>카카오뱅크</dd></div><div><dt>기준일</dt><dd>2026-12-07</dd></div></dl>
+<p class="header-note"><a class="posting-link" href="https://recruit.kakaobank.com/jobs/273031" target="_blank" rel="noopener noreferrer" aria-label="공식 채용 공고 (새 탭에서 열림)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M7 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9"/></svg><span>공식 채용 공고</span></a></p>
+</header>
+<div class="lead"><p>인증기획팀에서 고객이 안전하고 쉽게 본인을 확인할 수 있도록 인증 흐름과 UX 정책을 기획·운영하는 역할이다. 기존 인증의 개선, AI 기반 신규 인증의 도입, 금융사기 예방을 함께 다룬다.</p><p>핵심은 사용자 문제를 조건·예외가 명확한 정책으로 바꾸는 능력과 새 기술을 실제 작업물로 연결하는 실행이다. 인턴 수준에 맞춰 프로젝트·프로토타입의 판단과 검증도 수행 증거로 볼 수 있다.</p></div>
+<section class="jd-panel" id="tasks" aria-labelledby="tab-tasks"><h2 id="tasks-heading">핵심업무</h2><div class="cards"><article class="card"><h3>비대면 실명확인과 핵심 인증 UX 설계<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-2" aria-label="출처 2">[2]</a> <a href="#source-3" aria-label="출처 3">[3]</a></span></h3><p class="original">신분증 촬영 및 얼굴 인식 등 사용자가 앱에서 편리하게 본인을 인증하는 비대면 실명확인 서비스 기획 및 운영
+수천만 고객이 매일 경험하는 휴대폰 본인확인, 비밀번호 입력 등 핵심 인증 흐름과 UX 정책 설계</p><p>신분증·얼굴 확인과 휴대폰·비밀번호 인증에서 사용자가 어떤 조건으로 다음 단계에 진입하고, 실패하면 어떻게 재시도하거나 다른 경로로 진행하는지 구체화하는 업무다. 화면 구성과 서비스 정책을 함께 판단하는 능력이 핵심이다. 외국인 고객확인 확대는 그 필요를 보여주는 기업 맥락이며, 모든 외국인 인증을 이 팀이 단독 담당한다고 확정하지 않는다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>고객 문제를 인증 흐름·조건·예외로 구체화하는 UX 및 정책 설계</td><td>어느 단계에서 고객이 막혔는지 정의하고, 정상·실패·재시도 흐름을 설계한 자료. 선택한 대안의 이유와 사용성 확인 결과가 연결되어야 한다.</td></tr><tr><td>기획 의도와 검증을 연결하는 문제 해결</td><td>개선안 전후의 프로토타입·테스트 기록, 피드백에 따른 변경과 본인의 판단. 제한된 사용자 테스트도 인정 가능한 증거 유형이며 실제 운영 성과와 구분한다.</td></tr></tbody></table></article><article class="card"><h3>AI 기반 차세대 인증의 도입·출시 참여<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-3" aria-label="출처 3">[3]</a></span></h3><p class="original">안면인증, 무자각 인증 등 AI 기반의 차세대 신규 인증 서비스를 도입하고 출시하는 전 과정 참여</p><p>기술의 원리를 학습하고 사용자에게 적용할 조건·흐름·검증 기준으로 바꾸는 역할이다. ‘전 과정 참여’는 모델 직접 구현이나 출시 전체의 의사결정권을 뜻하지 않는다. 생성형 AI로 실제 작업물을 만드는 필수 경험과 AI·생체인증·보안 학습 우대를 함께 볼 수 있지만, LLM 도구 활용이 인증 모델 개발 경험을 대체하는 것은 아니다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>새 기술을 제품 요구와 검증 항목으로 전환</td><td>기술 조사에서 발견한 제약을 서비스 적용 조건·오류 대응·검증 기준으로 바꾼 기록. 안면 확인의 오수락·오거절이나 환경 편차는 가능한 검토 관점이지 회사의 공개 KPI는 아니다.</td></tr><tr><td>생성형 AI를 기획·분석 작업에 실질적으로 활용</td><td>도구에 맡긴 과업, 입력·출력, 오류를 확인한 방법, 사람이 수정한 부분과 최종 기획서·분석물. 단순 사용 횟수나 도구 이름만으로 실제 작업 경험을 판단하지 않는다.</td></tr><tr><td>직접 만들고 피드백으로 수정하는 실행</td><td>프로토타입·사이드 프로젝트 등에서 본인이 맡은 범위, 적용한 기술, 구현 또는 테스트 상태와 변경 이력. 출시하지 않은 결과물을 상용 서비스로 표현하지 않는다.</td></tr></tbody></table></article><article class="card"><h3>금융사기 예방 정책과 안정적인 인증 운영<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-4" aria-label="출처 4">[4]</a></span></h3><p class="original">보이스피싱, 명의도용 등 금융사기로부터 고객을 안전하게 보호하기 위한 보안 정책 강화 및 안정적인 서비스 운영 지원</p><p>편리한 인증을 유지하면서 위험 조건을 파악하고 보호 정책·운영 대응을 구체화하는 업무다. 정상 사용자의 불편과 위험 허용 사이에서 근거 있는 선택을 설명하는 능력이 중요하다. 공식 FDS 사례는 회사의 실시간 위험 대응 환경을 보여주지만, 이 인턴이 FDS 모델이나 전사 보안 정책을 독자적으로 책임진다는 근거는 아니다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>위험과 사용자 불편의 상충을 판단하는 정책 설계</td><td>위험 시나리오와 정상 고객의 사용 조건을 구분하고, 허용·추가 확인·차단 등 대안을 비교한 근거. 적용 결과가 없다면 검증 범위와 남은 위험을 명시한다.</td></tr><tr><td>문제를 끝까지 추적하고 관계자와 해결하는 운영 태도</td><td>문제 접수부터 원인 가설·재현·조치·재확인까지 이어지는 기록, 의견 차이를 조정한 판단과 담당 범위. 실제 사고 대응 경험을 필수로 추가하지 않는다.</td></tr></tbody></table></article></div><div class="qualification-group"><h3>직무 지원자격</h3><ul class="plain-list"><li><p>새로운 기술이나 분야(도메인)에 대해 적극적으로 탐구하고 빠르게 습득할 수 있는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 공식 필수 · 신규 인증을 서비스로 연결하는 선행 능력이다. 학습 내용을 요구사항이나 검증 기준에 반영한 기록이 단순 수강 이력보다 수행을 직접 보여준다.</p></li><li><p>사용자 경험(UX) 및 서비스 정책에 대한 이해를 바탕으로 고객 관점의 기획이 가능한 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 공식 필수 · 기존 인증과 신규 인증에 공통으로 필요한 판단이다. 고객 문제·흐름·조건·예외를 함께 설명해야 하며 UI 화면만으로 정책 설계까지 입증되지는 않는다.</p></li><li><p>문제의 핵심을 파악하고 끝까지 해결하려는 끈기와 몰입도를 지닌 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">중요 · 공식 필수 · 재현·원인 확인·대안 선택·검증까지 이어지는 행동으로 확인할 수 있다. 오래 일했다는 시간이나 추상적인 자기평가만으로 대체하기 어렵다.</p></li><li><p>Generative AI(Claude, ChatGPT 등) 툴을 활용하여 기획서 작성, 분석 등 실제 작업물을 만들어본 경험이 있는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 공식 필수 · AI 도구의 실제 활용 산출물을 요구한다. Claude와 ChatGPT를 모두 써야 한다는 조건은 아니며, 모델 개발 경력도 요구하지 않는다. 결과물의 오류 확인과 수정 과정이 수행 수준을 구분한다.</p></li></ul></div></section><section class="jd-panel" id="preferred" aria-labelledby="tab-preferred"><h2 id="preferred-heading">우대사항</h2><ul class="plain-list"><li><p>서비스 기획, UX 설계, 프로덕트 관련 프로젝트나 공모전에 참여해 본 경험이 있는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">중요 · 공식 우대 · 기획·UX·정책 필수를 구체적인 판단과 결과물로 보여줄 수 있다. 공모전 수상 여부보다 본인의 문제 정의·기여·검증 범위가 중요하다.</p></li><li><p>스타트업 인턴, 해커톤, 사이드 프로젝트 등 직접 서비스를 만들어 본 경험이 있는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">중요 · 공식 우대 · 기획에서 실제 제작까지 연결한 증거다. 업무 유사성·본인 책임·검증 품질이 비슷하면 학습만 한 사례보다 신규 서비스 실행을 더 직접적으로 보여준다. 미검증 데모가 구체적으로 검증한 UX 개선보다 항상 강한 것은 아니다.</p></li><li><p>AI, 생체인증, 보안 기술 등 새로운 기술 트렌드에 관심이 많고 스스로 학습한 경험이 있는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">중요 · 공식 우대 · 새 도메인 습득을 인증 업무 가까이에서 입증한다. 세 분야 모두의 경력이나 상용 개발을 요구하는 문구가 아니다. 학습이 적용 조건·위험 판단을 어떻게 바꾸었는지가 핵심이다.</p></li><li><p>의견이 다를 때도 상대를 존중하며, 맡은 일의 크기와 관계없이 책임감 있게 해내는 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">중요 · 공식 우대 · UX·기술·보안 관점이 다를 수 있는 업무에서 조율과 후속 실행을 뒷받침한다. 의견 차이의 내용, 판단 근거, 맡은 일의 완료와 재확인 기록으로 확인할 수 있다.</p></li></ul></section><section class="jd-panel" id="application" aria-labelledby="tab-application"><h2 id="application-heading">지원정보</h2><dl class="application"><div class="application-row"><dt>마감</dt><dd>2026년 12월 7일 23:59<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>지원 방법</dt><dd>공식 채용 페이지의 지원서 작성으로 제출<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>필수 포트폴리오</dt><dd>표지를 제외한 10장 이내 PDF. AI·인증·본인확인·정보보안·서비스 기획과 직접 관련된 경험을 대상으로 하며, 기획 의도(Why &amp; How)가 빠진 결과물 나열은 평가 대상에서 제외한다고 명시되어 있다.<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>전형</dt><dd>서류 → 과제 → 1차 실무진 면접 → 2차 경영진 면접 → 최종합격. 1차 면접에서 과제 발표·질의응답이 진행될 수 있다.<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>서류 결과 발표</dt><dd>2026년 12월 16일 예정<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div></dl></section><section class="jd-panel" id="context" aria-labelledby="tab-context"><h2 id="context-heading">회사맥락</h2><table class="competency-evidence company-context"><thead><tr><th scope="col">기업조사 내용</th><th scope="col">JD와의 연결</th></tr></thead><tbody><tr><td>2026년 10월 외국인 서비스에 다국어 안내·다양한 신분증·공공마이데이터 기반 고객확인을 결합했다.<span class="references"> <a href="#source-2" aria-label="출처 2">[2]</a></span></td><td><p>고객의 언어와 신분증 조건이 달라질 때 인증 흐름·실패 안내·예외 경로를 구체화하는 능력의 중요성을 높인다.</p><p class="muted context-uncertainty">미확인: 외국인 인증 전체의 팀별 분장과 내부 완료율은 확인되지 않았다.</p></td></tr><tr><td>공식 인증서 업무준칙은 신분증 진위확인과 셀카의 실제 사람 여부·얼굴 일치 확인을 구분한다.<span class="references"> <a href="#source-3" aria-label="출처 3">[3]</a></span></td><td><p>‘인증이 된다’는 기능 설명을 넘어 입력·판단·결과·대체 경로를 구분하는 기술 이해가 필요하다.</p><p class="muted context-uncertainty">미확인: 인증서 발급 절차를 모든 거래의 인증 구조로 일반화할 수 없다.</p></td></tr><tr><td>시퀀스 기반 FDS의 실시간 운영을 공식 기술 글에서 공개했다.<span class="references"> <a href="#source-4" aria-label="출처 4">[4]</a></span></td><td><p>금융사기 대응은 사용자 행동과 운영을 함께 다루는 환경이다. 정책 변경의 사용자 영향과 위험 대응을 연결해 볼 수 있다.</p><p class="muted context-uncertainty">미확인: 해당 모델과 인증기획팀의 연계·권한은 미확인이다.</p></td></tr><tr><td>JD는 인증기획팀의 기존 인증과 안면·무자각 인증 업무를 명시한다.<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>해외 사업 확대나 대화형 AI 성장만으로 이 직무를 글로벌 기획·LLM 서비스 기획으로 해석하지 않는다.</p><p class="muted context-uncertainty">미확인: 신규 인증의 상세 출시 일정, 해외 인증 업무 참여 여부는 확인되지 않았다.</p></td></tr></tbody></table></section><section aria-labelledby="sources-heading"><h2 id="sources-heading">출처</h2><ol class="sources"><li id="source-1"><a href="https://recruit.kakaobank.com/jobs/273031" rel="noopener noreferrer">카카오뱅크 공식 공고 · AI Native 인증 서비스 기획자</a><span class="source-url">https://recruit.kakaobank.com/jobs/273031</span><p class="muted">2026-12-07 동적 원문 직접 확인·전체 저장</p></li><li id="source-2"><a href="https://www.kakaobank.com/view/report/archive/earnings" rel="noopener noreferrer">카카오뱅크 2026년 3분기 실적발표</a><span class="source-url">https://www.kakaobank.com/view/report/archive/earnings</span><p class="muted">외국인 서비스 19쪽. 기존 검증 기업조사 재사용</p></li><li id="source-3"><a href="https://m.kakaobank.com/api/v1/template/corp?g=policy&amp;s=certCps" rel="noopener noreferrer">카카오뱅크 전자서명인증업무준칙 v2.5</a><span class="source-url">https://m.kakaobank.com/api/v1/template/corp?g=policy&amp;s=certCps</span><p class="muted">3.2 신원확인. 기존 기업조사에서 원문 확인</p></li><li id="source-4"><a href="https://tech.kakaobank.com/posts/2606-sequence-based-fds-model/" rel="noopener noreferrer">카카오뱅크 시퀀스 기반 FDS 모델 개발기</a><span class="source-url">https://tech.kakaobank.com/posts/2606-sequence-based-fds-model/</span><p class="muted">2026-06-09 공식 기술 글. 기존 기업조사 재사용</p></li></ol></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var nav = document.querySelector('.tab-nav');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('href').slice(1)); });
+  if (!nav || tabs.length !== 4 || panels.some(function (panel) { return !panel; })) return;
+  function activate(index, focus, resetScroll) {
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+    // Only deliberate tab selection resets reading position; hash/history restoration stays native.
+    if (resetScroll) window.scrollTo(0, 0);
+  }
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', function (event) {
+      event.preventDefault();
+      activate(index, false, true);
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + panels[index].id);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === ' ' || event.key === 'Enter') next = index;
+      else return;
+      event.preventDefault();
+      activate(next, true, true);
+    });
+  });
+  function activateHash() {
+    if (window.location.hash === "#summary") { activate(0, false); return; }
+    var index = panels.findIndex(function (panel) { return '#' + panel.id === window.location.hash; });
+    if (index >= 0) activate(index, false);
+  }
+  activate(0, false);
+  activateHash();
+  window.addEventListener('hashchange', activateHash);
+}());
+</script>
+</body>
+</html>
+
