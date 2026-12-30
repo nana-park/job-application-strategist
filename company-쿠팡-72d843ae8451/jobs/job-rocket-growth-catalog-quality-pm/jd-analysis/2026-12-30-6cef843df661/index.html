@@ -1,0 +1,207 @@
+<!-- offline-jd-analysis:bundle:v1 -->
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM) JD 분석</title>
+<style>
+@font-face { font-family:Pretendard; src:url('../../../../../assets/fonts/PretendardVariable.woff2') format('woff2'); font-weight:100 900; font-display:swap; }
+:root { --page:#fff; --surface:#f9fafb; --heading:#18181b; --body:#27272a; --muted:#71717a; --line:#e5e7eb; --radius:8px; }
+* { box-sizing:border-box; }
+html { scroll-behavior:auto; scroll-padding-top:88px; }
+body { margin:0; min-width:0; color:var(--body); background:var(--page); font:14px/1.65 Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere; }
+a { color:inherit; text-underline-offset:3px; }
+a,summary { cursor:pointer; }
+:focus-visible { outline:2px solid var(--heading); outline-offset:4px; }
+.skip-link { position:absolute; left:20px; top:-80px; padding:10px; background:white; }
+.skip-link:focus { top:8px; }
+.shell { max-width:1040px; margin:auto; padding:32px 32px 64px; }
+.back-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0 0 20px; font-size:13px; line-height:14px; font-weight:500; color:var(--muted); text-decoration:none; }
+.back-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+.back-link span { display:block; line-height:14px; }
+.back-link:hover { color:var(--heading); text-decoration:underline; }
+@media print { .back-link { display:none!important; } }
+.eyebrow,.meta,.references { color:var(--muted); font-size:12px; }
+.eyebrow { letter-spacing:.025em; font-weight:600; }
+h1,h2,h3 { color:var(--heading); font-weight:500; }
+h1 { margin:8px 0 12px; font-size:32px; line-height:1.35; letter-spacing:-.04em; }
+h2 { font-size:18px; line-height:1.4; margin:0 0 14px; letter-spacing:-.025em; }
+h3 { font-size:15px; margin:0 0 8px; line-height:1.5; }
+p { margin:0 0 10px; }
+p:last-child { margin-bottom:0; }
+.meta { display:flex; gap:6px 16px; flex-wrap:wrap; }
+.status { margin-top:12px; color:var(--muted); font-size:12px; }
+.lead { font-size:15px; line-height:1.75; margin-top:20px; max-width:850px; }
+.lead p + p { margin-top:8px; }
+section { margin-top:30px; }
+.cards { display:grid; grid-template-columns:1fr; gap:12px; }
+.card { border:1px solid var(--line); border-radius:var(--radius); padding:18px; min-width:0; }
+.qualifications { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.qualifications .cards { grid-template-columns:1fr; }
+.references { margin-top:10px; }
+details { border:1px solid var(--line); border-radius:var(--radius); margin:10px 0; }
+summary { padding:15px 18px; font-size:14px; font-weight:600; line-height:1.6; }
+summary::marker { color:var(--muted); }
+.detail-body { border-top:1px solid var(--line); padding:16px 18px 18px; }
+dl { margin:0; }
+dt { font-size:12px; color:var(--muted); font-weight:600; margin-top:14px; }
+dt:first-child { margin-top:0; }
+dd { margin:4px 0 0; }
+ul { padding-left:20px; margin:0 0 12px; }
+li { margin:6px 0; }
+.table-wrap { overflow-x:auto; max-width:100%; margin:12px 0; }
+table { border-collapse:collapse; width:100%; font-size:13px; }
+th,td { border-bottom:1px solid var(--line); padding:10px; text-align:left; vertical-align:top; min-width:110px; }
+th { background:var(--surface); font-weight:600; }
+.sources { font-size:13px; }
+.sources li { margin:12px 0; scroll-margin-top:20px; }
+[id] { scroll-margin-top:20px; }
+footer { margin-top:32px; padding-top:16px; border-top:1px solid var(--line); color:var(--muted); font-size:12px; }
+@media (max-width:680px) {
+.shell { padding:20px 20px 40px; }
+h1 { font-size:28px; }
+.cards,.qualifications { grid-template-columns:1fr; }
+.qualifications { gap:0; }
+.card { padding:16px; }
+summary { padding:14px 16px; }
+.detail-body { padding:14px 16px 16px; }
+}
+@media print {
+body { font-size:10pt; }
+.shell { max-width:none; padding:0; }
+.back-link,.skip-link { display:none; }
+.cards,.qualifications { display:block; }
+.card { margin-bottom:10px; break-inside:avoid; }
+details > .detail-body { display:block!important; }
+details::details-content { display:block!important; content-visibility:visible!important; height:auto!important; }
+summary { list-style:none; }
+summary::marker { content:''; }
+.table-wrap { overflow:visible; }
+table { font-size:9pt; }
+th,td { min-width:0; }
+section,details { break-inside:auto; }
+h2,summary { break-after:avoid; }
+a { text-decoration:none; }
+}
+
+.original { color:var(--muted); font-size:13px; }
+.task-line { display:grid; grid-template-columns:70px 1fr; gap:12px; margin-top:8px; }
+.task-line dt,.task-line dd { margin:0; }
+.plain-list { list-style:none; padding:0; margin:0; }
+.plain-list li { margin:0 0 14px; }
+.muted { color:var(--muted); font-size:13px; }
+.application-row { display:grid; grid-template-columns:90px 1fr; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); }
+.application-row dt,.application-row dd { margin:0; }
+.source-url { display:block; font-size:12px; color:var(--muted); overflow-wrap:anywhere; }
+.qualifications { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+/* Explicit semantic pairs keep both columns readable at narrow widths. */
+.competency-evidence { width:100%; table-layout:fixed; margin:14px 0 0; font-size:14px; }
+.competency-evidence th,.competency-evidence td { width:50%; min-width:0; padding:10px; overflow-wrap:anywhere; word-break:normal; vertical-align:top; }
+.competency-evidence th { font-size:13px; }
+.company-context .context-uncertainty { font-size:12px; }
+@media (max-width:680px) {
+.competency-evidence th,.competency-evidence td { padding:9px 8px; }
+}
+@media print { .competency-evidence { font-size:10pt; } }
+.tab-nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; padding: 12px 0; background: #fff; border-bottom: 1px solid var(--line); }
+.tab-nav a { display: inline-flex; flex: 1 1 160px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 20px; border: 1px solid transparent; border-radius: 999px; color: #71717a; background: white; font-size: 14px; font-weight: 600; letter-spacing: -.025em; line-height: 1.5; text-decoration: none; }
+.tab-nav a:hover { background: #f3f4f6; color: #18181b; }
+.tab-nav a[aria-selected="true"] { background: #000000; border-color: #000000; color: white; }
+.tab-nav a[aria-selected="true"]:hover { background: #2a2a2a; }
+.jd-panel[hidden] { display:none; }
+@media (max-width:680px) {
+.tab-nav { gap:8px; }
+html { scroll-padding-top:132px; }
+.tab-nav a { flex-basis:calc(50% - 8px); padding:8px 20px; font-size:13px; }
+}
+@media print {
+.tab-nav { display:none!important; }
+.jd-panel[hidden] { display:block!important; }
+}
+.posting-link { display:inline-flex; align-items:center; gap:6px; }
+.posting-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+/* Shared report header: canonical company-report spacing and typography. */
+.shell { max-width:1120px; margin:0 auto; padding:48px 40px 64px; }
+.cover { padding:0 0 24px; border-bottom:1px solid var(--line); }
+.cover .eyebrow { margin:0 0 12px; color:#a1a1aa; font-size:10px; font-weight:500; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; }
+.cover h1 { margin:0; color:var(--heading); font-family:Pretendard,Inter,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; font-size:32px; font-weight:500; line-height:1.3; letter-spacing:-.025em; }
+.cover .report-meta { display:grid; grid-template-columns:1fr .6fr; gap:24px; margin:12px 0 0; }
+.cover .report-meta div { min-width:0; }
+.cover .report-meta dt { margin:0 0 4px; color:#a1a1aa; font-size:10px; font-weight:400; letter-spacing:.05em; line-height:1.65; }
+.cover .report-meta dd { margin:0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.5; }
+.cover .header-note { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+@media(max-width:1023px) { .shell { padding:32px 24px 48px; } }
+@media(max-width:767px) { .shell { padding:24px 20px 40px; }.cover h1 { font-size:28px; }.cover .report-meta { grid-template-columns:1fr; gap:12px; } }
+@media print { .shell { max-width:none; padding:0; }.cover h1 { font-size:24pt; }.cover .report-meta { grid-template-columns:1fr .6fr; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문으로 이동</a>
+<main class="shell" id="main">
+<a class="back-link" href="../../index.html" aria-label="공고별 지원 작업으로 돌아가기"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5"/></svg><span>뒤로</span></a>
+<nav class="tab-nav" aria-label="JD 상세 분석"><a id="tab-tasks" href="#tasks" data-tab="tasks">핵심업무</a><a id="tab-preferred" href="#preferred" data-tab="preferred">우대사항</a><a id="tab-application" href="#application" data-tab="application">지원정보</a><a id="tab-context" href="#context" data-tab="context">회사맥락</a></nav>
+<header class="cover">
+<p class="eyebrow">JD 분석</p>
+<h1>로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM)</h1>
+<dl class="report-meta"><div><dt>회사</dt><dd>쿠팡</dd></div><div><dt>기준일</dt><dd>2026-12-30</dd></div></dl>
+<p class="header-note"><a class="posting-link" href="https://www.coupang.jobs/kr/jobs/8492364/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%83%81%ED%92%88-%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8-%ED%92%88%EC%A7%88-%EA%B0%9C%EC%84%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%A4%EB%8B%88%EC%A0%80-pm/" target="_blank" rel="noopener noreferrer" aria-label="공식 채용 공고 (새 탭에서 열림)"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 2h5v5M14 2 7 9M7 3H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1V9"/></svg><span>공식 채용 공고</span></a></p>
+</header>
+<div class="lead"><p>로켓그로스 고객의 쇼핑 경험을 위해 카탈로그와 상품 정보 품질의 핵심 문제를 정의하고, 시스템과 프로그램 관점에서 해결하는 프로그램 매니저 포지션이다. 그룹핑·머지와 번들 구성 같은 품질 문제를 발굴해 CS, SX, 비즈니스 지표 영향도를 정량화하고, 근본 원인을 규명해 임팩트 기반 로드맵을 세우며, Product, Engineering, Data Science, Catalog Policy와 목표를 정렬해 정책·기능·시스템 론칭의 품질 영향을 사전 검토하는 역할이 세 축이다.</p><p>회사 맥락에서는 로켓그로스 검수 강화와 상품 식별번호 의무화, AI 쇼핑 기능 확대가 같은 시기에 진행되고 있어, 품질 측정 기준을 세우는 일이 정책 실행과 AI 기능 입력 품질을 동시에 좌우하는 국면이다.</p></div>
+<section class="jd-panel" id="tasks" aria-labelledby="tab-tasks"><h2 id="tasks-heading">핵심업무</h2><div class="cards"><article class="card"><h3>상품 및 카탈로그 품질 프로그램 기획·관리<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-3" aria-label="출처 3">[3]</a></span></h3><p class="original">카탈로그 그룹핑/머지, 번들 구성 등 고객 쇼핑 경험에 영향을 미치는 카탈로그 및 상품 정보 품질 문제 발굴; 데이터 분석을 통해 품질 이슈가 CS, SX 및 로켓그로스 비즈니스 지표에 미치는 영향도 정량화; 구조적인 품질 개선을 위한 정책, 프로세스 및 시스템(Tech) 개선 과제 기획 및 실행 주도; 카탈로그 품질 수준을 측정할 수 있는 핵심 KPI 정의 및 프로그램 성과 관리</p><p>품질 문제를 사례 수집이 아니라 측정 가능한 프로그램으로 운영하는 업무다. 그룹핑·머지와 번들 구성 오류를 유형화하고, 각 유형이 CS 문의, 판매자 경험(SX), 로켓그로스 비즈니스 지표에 미치는 영향을 수치로 연결한 뒤, 정책·프로세스·시스템 중 어느 층에서 닫을지를 정하고 KPI로 성과를 관리한다. 검수 강화와 품질 평가 정책이 시작된 국면이라 KPI 정의의 공정성과 예측 가능성이 특히 중요하다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>품질 문제 유형화와 영향도 정량화</td><td>오류 유형별 발생 빈도와 CS·반품·매출 영향도를 분리해 측정한 분석 결과와 그 한계</td></tr><tr><td>핵심 KPI 정의와 프로그램 성과 관리</td><td>지표 정의서 수준의 산식, 측정 주기, 목표와 실제 추이를 함께 제시한 운영 기록</td></tr><tr><td>정책·프로세스·시스템 개선 과제 기획</td><td>개선안을 세 층으로 나눠 우선순위를 정하고 실행까지 이끈 사례와 전후 지표 비교</td></tr></tbody></table></article><article class="card"><h3>데이터 기반 문제 해결 및 로드맵 수립<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-2" aria-label="출처 2">[2]</a></span></h3><p class="original">카탈로그 및 리스팅 품질 저하의 근본 원인(Root Cause Analysis) 규명 및 심층 분석; Audit 데이터 및 고객 행동·비즈니스 데이터를 결합하여 실행 가능한(Actionable) 인사이트 도출; 고객 및 비즈니스 임팩트 기반의 과제 우선순위 산정 및 중장기 품질 개선 로드맵 수립; 정량적 근거를 바탕으로 한 주요 이해관계자 의사결정 지원</p><p>증상이 아니라 원인을 찾는 업무다. Audit 데이터로 품질 상태를 측정하고 고객 행동·비즈니스 데이터와 결합해 어떤 오류가 실제 구매 실패와 이탈로 이어지는지 가려낸 뒤, 임팩트 기준으로 과제를 줄 세워 중장기 로드맵으로 만든다. 식별번호 의무화처럼 입력 데이터의 기준이 바뀌는 시기에는 원인 분석의 전제 자체를 점검하는 일이 포함된다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>근본 원인 분석</td><td>표면 지표에서 출발해 데이터 구조나 정책 단계까지 원인을 좁혀간 분석 과정과 검증 방법</td></tr><tr><td>이종 데이터 결합 인사이트</td><td>품질 감사 데이터와 행동·비즈니스 데이터를 결합해 우선순위가 바뀐 의사결정 사례</td></tr><tr><td>임팩트 기반 로드맵 수립</td><td>과제별 기대 효과와 비용을 같은 기준으로 비교해 순서를 정한 로드맵 문서</td></tr></tbody></table></article><article class="card"><h3>유관 부서 협업 및 이해관계자 얼라인먼트<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a> <a href="#source-4" aria-label="출처 4">[4]</a></span></h3><p class="original">로켓그로스(RG) 내 유관 비즈니스 팀 및 중앙 Product, Engineering, Data Science/Analytics, Catalog Policy 조직과의 적극적인 소통 및 협업; 신규 정책, 기능 및 시스템 론칭 시 카탈로그 품질 및 고객 경험에 미치는 영향 사전 검토 및 피드백 반영; 다수의 유관 부서 간 목표 정렬(Alignment)을 이끌어내고, 프로그램이 현업에 안착할 수 있도록 End-to-End 리딩</p><p>권한이 아니라 근거로 정렬하는 업무다. 로켓그로스 비즈니스 팀과 중앙 Product, Engineering, Data Science, Catalog Policy 사이에서 품질 기준의 비용과 편익을 같은 숫자로 놓고 합의를 만들고, 신규 정책·기능·시스템이 론칭될 때 카탈로그 품질과 고객 경험에 미칠 영향을 사전에 검토해 피드백을 반영한다. AI 쇼핑 기능 확대처럼 상품 데이터를 입력으로 쓰는 기능이 늘수록 사전 검토의 범위가 넓어진다.</p><table class="competency-evidence"><thead><tr><th scope="col">중요 역량</th><th scope="col">필요 증거</th></tr></thead><tbody><tr><td>다부서 목표 정렬 리딩</td><td>이해관계가 다른 조직 사이에서 지표와 기준을 합의해 실행까지 이끈 프로젝트 기록</td></tr><tr><td>론칭 사전 영향 검토</td><td>정책·기능 변경 전에 품질·CX 영향도를 분석해 설계 수정이나 단계적 출시로 연결한 사례</td></tr><tr><td>정량 근거 기반 의사결정 지원</td><td>찬반이 갈리는 안건에서 수치 근거를 제시해 결정이 바뀐 회의·문서 사례</td></tr></tbody></table></article></div><div class="qualification-group"><h3>직무 지원자격</h3><ul class="plain-list"><li><p>이커머스, 플랫폼, IT 업계 또는 관련 분야에서 Program Management, Product Management, 사업 기획, 데이터 분석 등 유관 업무 경력 3년 이상<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 품질 프로그램을 기획하고 성과까지 관리하는 역할이라 유관 직무 경험의 깊이가 곧 업무 수행 범위를 결정한다</p></li><li><p>SQL, Excel 등 데이터 추출 및 분석 툴을 활용하여 스스로 문제를 정의하고 인사이트를 도출한 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 영향도 정량화와 근본 원인 분석이 업무의 중심이라 분석을 위임하지 않고 직접 수행할 수 있어야 한다</p></li><li><p>복수의 유관 부서(Product, Tech, Policy, Business 등)와 원활하게 커뮤니케이션하고 프로젝트를 리딩한 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 중앙 조직과 로켓그로스 비즈니스 팀 사이의 목표 정렬이 세 번째 업무 축으로 명시돼 있다</p></li><li><p>복잡한 비즈니스 문제를 구조화하고 과제의 우선순위를 설정하여 개선 성과 도출을 끝까지 실행한 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">핵심 · 임팩트 기반 우선순위와 로드맵 수립, 프로그램 성과 관리까지 닫는 실행력이 요구된다</p></li></ul></div></section><section class="jd-panel" id="preferred" aria-labelledby="tab-preferred"><h2 id="preferred-heading">우대사항</h2><ul class="plain-list"><li><p>카탈로그 시스템, 상품 데이터 구조(메타데이터, 속성 체계 등), 검색/추천 품질 개선 관련 프로젝트 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">높음 · 그룹핑·머지와 번들 구성 문제를 다루는 직무라 상품 데이터 구조 이해가 문제 정의 속도를 좌우한다</p></li><li><p>비즈니스 또는 서비스 론칭이나 정책 변경에 따른 영향도를 분석하고 시스템적 해결책을 기획해 본 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">높음 · 검수 강화와 식별번호 의무화 같은 정책 변경의 영향 검토가 실제 업무에 포함된다</p></li><li><p>Python, R 등 데이터 분석 도구를 활용한 통계 분석 및 데이터 기반 문제 해결 경험<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">보통 · Audit 데이터와 행동 데이터 결합 분석의 깊이를 넓히는 도구 역량이다</p></li><li><p>글로벌 유관 부서 및 엔지니어링 팀과 영어로 원활한 업무 협업이 가능한 분<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></p><p class="muted">보통 · 미국 본사와 글로벌 조직을 둔 회사 구조상 엔지니어링 협업에서 영어 소통이 요구될 수 있다</p></li></ul></section><section class="jd-panel" id="application" aria-labelledby="tab-application"><h2 id="application-heading">지원정보</h2><dl class="application"><div class="application-row"><dt>고용형태</dt><dd>정규직 (수습기간 12주 포함, 단축·연장 가능)<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>전형 절차</dt><dd>서류전형 → 직무 적합성 인터뷰 → 핵심 역량 인터뷰 → 최종 합격<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>공고 게시일</dt><dd>2026-12-22 (공식 채용 사이트 기준)<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div><div class="application-row"><dt>마감 방식</dt><dd>모집 완료 시 조기 마감 가능<span class="references"> <a href="#source-1" aria-label="출처 1">[1]</a></span></dd></div></dl></section><section class="jd-panel" id="context" aria-labelledby="tab-context"><h2 id="context-heading">회사맥락</h2><table class="competency-evidence company-context"><thead><tr><th scope="col">기업조사 내용</th><th scope="col">JD와의 연결</th></tr></thead><tbody><tr><td>쿠팡은 로켓그로스 계약을 연간 계약으로 일원화하고 상품 등록 검수를 강화하며, 상품 품질과 판매자 운영 역량을 종합 평가해 서비스 제공 여부를 결정하기로 했다<span class="references"> <a href="#source-3" aria-label="출처 3">[3]</a> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>품질 KPI와 평가 기준을 측정 가능하게 정의하는 일이 이 포지션의 첫 번째 업무와 직접 연결된다</p><p class="muted context-uncertainty">미확인: 평가 기준의 세부 항목과 가중치는 공개되지 않았다</p></td></tr><tr><td>브랜드 상품 대상 상품 식별번호(GTIN·모델번호) 입력이 2026년 6월 일반 등록, 8월 API 등록부터 의무화됐고 미입력 시 등록 실패·노출 제한이 가능하다<span class="references"> <a href="#source-2" aria-label="출처 2">[2]</a> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>식별번호라는 구조화 데이터가 그룹핑·머지 품질의 입력값이 되므로 정책 영향도 분석 역량이 실제로 쓰인다</p><p class="muted context-uncertainty">미확인: 의무화 이후 오매칭 감소 같은 효과 수치는 공개되지 않았다</p></td></tr><tr><td>쿠팡은 2026년 8월 상품 한눈에 보기, AI 인포그래픽, 리뷰 요약, AI 상품 비교 등 상세페이지 AI 기능을 확대했다<span class="references"> <a href="#source-4" aria-label="출처 4">[4]</a> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>AI 요약·비교의 품질이 상품 메타데이터 정확도에 종속되므로 카탈로그 품질 개선의 파급 범위가 넓어진다</p><p class="muted context-uncertainty">미확인: 기능별 전환율 기여 등 정량 성과는 공개되지 않았다</p></td></tr><tr><td>2026년 3분기 연결 매출은 전년 동기 대비 7% 성장했지만 화재 비용 포함 영업손실 4.5억 달러를 기록했고, 개인정보 유출 과징금 6,247억 원이 부과됐다<span class="references"> <a href="#source-5" aria-label="출처 5">[5]</a> <a href="#source-6" aria-label="출처 6">[6]</a> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>신뢰 회복과 수익성 회복이 병행 과제인 국면에서 CS·SX 지표 관리의 무게가 커진다</p><p class="muted context-uncertainty">미확인: 과징금 행정소송 결과와 최종 비용은 확정되지 않았다</p></td></tr><tr><td>로켓그로스는 판매자가 입고하면 쿠팡이 보관·포장·배송·CS·반품을 전담하고, 결합 상품은 고객경험이 가장 뛰어난 상품이 아이템위너로 선정돼 노출된다<span class="references"> <a href="#source-7" aria-label="출처 7">[7]</a> <a href="#source-1" aria-label="출처 1">[1]</a></span></td><td><p>그룹핑·머지 정확도가 노출 공정성과 판매자 경험을 동시에 좌우한다는 점이 문제 정의의 출발점이다</p><p class="muted context-uncertainty">미확인: 아이템위너 선정 기준의 세부 가중치는 공개되지 않았다</p></td></tr></tbody></table></section><section aria-labelledby="sources-heading"><h2 id="sources-heading">출처</h2><ol class="sources"><li id="source-1"><a href="https://www.coupang.jobs/kr/jobs/8492364/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%83%81%ED%92%88-%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8-%ED%92%88%EC%A7%88-%EA%B0%9C%EC%84%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%A4%EB%8B%88%EC%A0%80-pm/" rel="noopener noreferrer">쿠팡 로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM) 공식 채용 공고</a><span class="source-url">https://www.coupang.jobs/kr/jobs/8492364/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%83%81%ED%92%88-%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8-%ED%92%88%EC%A7%88-%EA%B0%9C%EC%84%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%A4%EB%8B%88%EC%A0%80-pm/</span><p class="muted">직무 소개·업무 내용·자격 요건·우대 사항</p></li><li id="source-2"><a href="https://marketplace.coupang.com/information-center/marketplace3p-product-uid-qa?rf=MARKETPLACE" rel="noopener noreferrer">상품 식별번호(GTIN·모델번호) 등록 안내 Q&amp;A</a><span class="source-url">https://marketplace.coupang.com/information-center/marketplace3p-product-uid-qa?rf=MARKETPLACE</span><p class="muted">식별번호 의무화·번들 바코드·아이템 매칭</p></li><li id="source-3"><a href="https://m.etnews.com/20261126000452" rel="noopener noreferrer">쿠팡 로켓그로스 연간 계약 일원화·상품 등록 검수 강화</a><span class="source-url">https://m.etnews.com/20261126000452</span><p class="muted">로켓그로스 계약·검수 정책 변경</p></li><li id="source-4"><a href="https://news.coupang.com/archives/65494/" rel="noopener noreferrer">쿠팡 AI 쇼핑 기능 확대 발표</a><span class="source-url">https://news.coupang.com/archives/65494/</span><p class="muted">상품 한눈에 보기·AI 인포그래픽·리뷰 요약·AI 상품 비교</p></li><li id="source-5"><a href="https://www.tradingview.com/news/business_wire:89bc66954d638:0-coupang-announces-results-for-third-quarter-2026/" rel="noopener noreferrer">Coupang Announces Results for Third Quarter 2026</a><span class="source-url">https://www.tradingview.com/news/business_wire:89bc66954d638:0-coupang-announces-results-for-third-quarter-2026/</span><p class="muted">2026년 3분기 매출·영업손실·화재 비용</p></li><li id="source-6"><a href="https://www.korea.kr/news/policyNewsView.do?newsId=156766176" rel="noopener noreferrer">개인정보보호위원회 쿠팡 개인정보 유출 조사 결과 브리핑</a><span class="source-url">https://www.korea.kr/news/policyNewsView.do?newsId=156766176</span><p class="muted">유출 규모·과징금·시정명령</p></li><li id="source-7"><a href="https://marketplace.coupang.com/mba/fulfillment" rel="noopener noreferrer">쿠팡 배송 방법 및 로켓그로스 비교</a><span class="source-url">https://marketplace.coupang.com/mba/fulfillment</span><p class="muted">로켓그로스 정의·비용·아이템위너</p></li></ol></section>
+</main>
+<script>
+(function () {
+  'use strict';
+  var nav = document.querySelector('.tab-nav');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('href').slice(1)); });
+  if (!nav || tabs.length !== 4 || panels.some(function (panel) { return !panel; })) return;
+  function activate(index, focus, resetScroll) {
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+    // Only deliberate tab selection resets reading position; hash/history restoration stays native.
+    if (resetScroll) window.scrollTo(0, 0);
+  }
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', function (event) {
+      event.preventDefault();
+      activate(index, false, true);
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + panels[index].id);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === ' ' || event.key === 'Enter') next = index;
+      else return;
+      event.preventDefault();
+      activate(next, true, true);
+    });
+  });
+  function activateHash() {
+    if (window.location.hash === "#summary") { activate(0, false); return; }
+    var index = panels.findIndex(function (panel) { return '#' + panel.id === window.location.hash; });
+    if (index >= 0) activate(index, false);
+  }
+  activate(0, false);
+  activateHash();
+  window.addEventListener('hashchange', activateHash);
+}());
+</script>
+</body>
+</html>
+
