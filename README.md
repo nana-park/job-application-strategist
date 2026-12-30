@@ -29,6 +29,8 @@ There is no background pull or sync from the private source. Authorized maintain
 - Writer-generated new cards are provisional presentation. Review their logo and English copy before promotion; updates must preserve approved visuals and wording while refreshing the date.
 - Verify the live landing page, both language searches, logo loading and the company/report link after deployment. A successful push alone is not completion.
 
+Coupang logo: https://www.aboutcoupang.com/wp-content/themes/aboutcp/assets/images/logo.svg (official corporate site, checked 2026-12-30).
+
 Olive Young logo: https://corp.oliveyoung.com/img/common/logo/logo-493996034cacc186f5e6965f8d5b876f.svg (official corporate site, checked 2026-11-06).
 
 ## Structure and setup

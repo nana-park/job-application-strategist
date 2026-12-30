@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<!-- offline-company-report:bundle:v1 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>쿠팡 기업 조사</title>
+<style>
+@font-face { font-family:'Pretendard'; font-style:normal; font-weight:100 900; font-display:swap; src:url('../../../assets/fonts/PretendardVariable.woff2') format('woff2'); }
+.back-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0 0 20px; font-size:13px; line-height:14px; font-weight:500; color:var(--muted); text-decoration:none; }
+.back-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+.back-link span { display:block; line-height:14px; }
+.back-link:hover { color:var(--heading); text-decoration:underline; }
+@media print { .back-link { display:none!important; } }
+/* Portfolio source: breadme 7a029aaf, active HomeExperience / Contact Domain
+   cards. Report tabs, tables and chart palette are documented adaptations. */
+:root {
+  --page: #ffffff;
+  --surface: #f9fafb;
+  --ink: #1a1a1a;
+  --heading: #18181b;
+  --body: #27272a;
+  --muted: #71717a;
+  --label: #a1a1aa;
+  --line: #e5e7eb;
+  --focus: #145dcc;
+  --accent: #d4a574;
+  --font-sans: 'Pretendard', 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --card-radius: 8px;
+  --card-padding: 32px;
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; scroll-padding-top: 88px; }
+body { margin: 0; min-width: 0; background: var(--page); color: var(--body); font: 14px/1.65 var(--font-sans); word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+/* Enabled actions use a hand cursor; text inputs and passive cards keep defaults. */
+a[href]:not([aria-disabled="true"]), button:enabled:not([aria-disabled="true"]),
+select:enabled:not([aria-disabled="true"]), [role="tab"]:not([aria-disabled="true"]),
+input[type="button"]:enabled, input[type="submit"]:enabled, input[type="reset"]:enabled { cursor: pointer; }
+button:disabled, select:disabled, input:disabled, [aria-disabled="true"] { cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 16px; color: white; background: var(--ink); border-radius: 4px; z-index: 30; }
+.skip-link:focus { top: 16px; }
+.report-shell { max-width: 1120px; margin: 0 auto; padding: 48px 40px 64px; }
+.company-list-link { display:inline-flex; min-height:36px; align-items:center; margin:0 0 12px; color:var(--muted); font-size:12px; text-decoration:none; }
+.company-list-link:hover { color:var(--heading); text-decoration:underline; }
+.cover { padding: 0 0 24px; border-bottom: 1px solid var(--line); }
+.eyebrow, .section-kicker { margin: 0 0 12px; color: var(--label); font-size: 10px; font-weight: 500; letter-spacing: .2em; line-height: 1.5; text-transform: uppercase; }
+h1,h2,h3,h4 { color: var(--heading); font-family: var(--font-sans); letter-spacing: -.025em; }
+h1 { font-size: 32px; font-weight: 500; line-height: 1.3; margin: 0; }
+h2 { font-size: 28px; font-weight: 500; line-height: 1.5; margin: 0 0 24px; }
+h3 { font-size: 22px; font-weight: 400; line-height: 1.5; margin: 28px 0 12px; }
+h4 { font-size: 17px; font-weight: 500; line-height: 1.3; margin: 20px 0 8px; }
+.subtitle { max-width: 800px; color: var(--muted); font-size: 14px; font-weight: 300; line-height: 1.5; margin: 12px 0 24px; }
+.report-meta { display: grid; grid-template-columns: 1.1fr 1fr .6fr; gap: 24px; margin: 0; }
+.report-meta div { min-width: 0; }
+.report-meta dt { color: var(--label); font-size: 10px; font-weight: 500; letter-spacing: .05em; margin-bottom: 4px; }
+.report-identity { font-size:10px; color:var(--muted); margin:16px 0 0; overflow-wrap:anywhere; }
+.report-meta dd { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.synthetic-notice { padding: 12px 16px; margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: #52525b; font-size: 12px; }
+.report-section { padding:0; margin:24px 0; }
+.report-section[hidden] { display: none; }
+.report-summary { padding:0; margin:0 0 24px; }
+.report-summary h3 { margin-top: 0; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.report-group { margin:20px 0; padding:24px; border:1px solid var(--line); border-radius:8px; background:white; }
+.report-group > .block:first-child { margin-top:0; }
+.report-group > .block:last-child { margin-bottom:0; }
+.report-group > .block + .block-heading { margin-top:24px; }
+.report-group > .block-heading > h3,.report-group > .block-heading > h4 { margin-top:0; }
+.report-group > .block:first-child > h3,.report-group > .block:first-child > h4 { margin-top:0; }
+/* Logical sections carry the single card border; nested data stays lightweight. */
+.report-group .metric,.report-group .chart,.report-group .swot { border:0; border-radius:0; box-shadow:none; padding:0; }
+.report-group .metrics,.report-group .swot-grid { gap:20px; }
+@media(max-width:767px) { .report-group { padding:20px; margin:16px 0; }.report-group > .block + .block-heading { margin-top:20px; } }
+@media print { .report-group { padding:16px 0; border:0; border-top:1px solid var(--line); border-radius:0; }.report-section { border:0!important; } }
+p { margin: 8px 0; }
+ul,ol { padding-left: 20px; }
+li { margin: 4px 0; padding-left: 2px; }
+.block { margin: 16px 0; }
+.block-heading { margin-bottom: 8px; }
+.block-paragraph p { white-space: pre-line; }
+.context { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 8px 0 0; }
+.context b { font-weight: 500; }
+.citations { display: inline-flex; gap: 4px; vertical-align: baseline; white-space: nowrap; }
+.citations a { font-size: 11px; font-weight: 500; color: #52525b; text-decoration: none; }
+.citations a:hover { text-decoration: underline; }
+/* Reuse the active portfolio project-detail pill-tab style; add report hit areas. */
+.tab-nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; padding: 12px 0; background: #fff; border-bottom: 1px solid var(--line); }
+.tab-nav a { display: inline-flex; flex: 1 1 160px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 20px; border: 1px solid transparent; border-radius: 999px; color: #71717a; background: white; font-size: 14px; font-weight: 600; letter-spacing: -.025em; line-height: 1.5; text-decoration: none; }
+.tab-nav a:hover { background: #f3f4f6; color: #18181b; }
+.tab-nav a[aria-selected="true"] { background: #000000; border-color: #000000; color: white; }
+.tab-nav a[aria-selected="true"]:hover { background: #2a2a2a; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 24px; }
+.metric { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 24px; box-shadow: var(--shadow); }
+.metric-label { margin: 0; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.metric-value { margin: 8px 0; color: var(--ink); font-size: 28px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; }
+.metric-value span { margin-left: 4px; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.metric-detail { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.metric .context { font-size: 10px; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; background: white; }
+table { width: 100%; min-width: 480px; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.6; }
+caption { padding: 12px 16px; text-align: left; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); }
+thead { background: var(--surface); color: var(--ink); }
+th,td { padding: 12px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; }
+tbody th { color: var(--ink); }
+tbody tr:last-child>* { border-bottom: 0; }
+.chart { margin: 24px 0 16px; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.chart figcaption { color: var(--ink); font-size: 14px; font-weight: 500; }
+.unit { float: right; margin-left: 12px; color: var(--muted); font-size: 11px; font-weight: 400; }
+.chart svg { display: block; width: 100%; height: auto; max-width: 850px; margin: 16px auto; overflow: visible; }
+.chart text { font-family: var(--font-sans); font-size: 13px; fill: var(--body); }
+.chart .chart-label,.chart .missing { font-size: 12px; }
+.chart .missing { fill: var(--muted); }
+.axis { stroke: #d4d4d8; stroke-width: 1; }
+.bar-0,.dot { fill: #1a1a1a; }
+.bar-1 { fill: #71717a; }
+.bar-2 { fill: #d4a574; }
+.trend,.zero { stroke: #1a1a1a; stroke-width: 3; }
+.chart .table-scroll { margin-bottom: 0; }
+.chart-data { font-size: 12px; }
+.chart-data th,.chart-data td { padding: 8px 12px; }
+.chart-data .context { margin: 0; }
+.chart-data caption { font-size: 11px; }
+.empty-chart { padding: 20px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font-size: 12px; text-align: center; }
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.swot { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: var(--shadow); }
+.swot h4 { margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+.swot ul { font-size: 13px; line-height: 1.6; margin: 0; }
+.sources { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sources h2 { font-size: 24px; }
+.source-list { list-style: none; padding: 0; }
+.source-list>li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 13px; scroll-margin-top: 16px; }
+.source-number { min-width: 28px; color: var(--muted); font-weight: 500; }
+.source-list p { margin: 4px 0; font-size: 11px; color: var(--muted); }
+.source-url { font-size: 11px; color: var(--muted); word-break: break-all; }
+.report-footer { margin-top: 24px; color: var(--muted); font-size: 11px; }
+.donut-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.legend-0 { background: #1a1a1a; }.legend-1 { background: #71717a; }.legend-2 { background: #d4a574; }.legend-3 { background: #a1a1aa; }
+@media(max-width:1023px) { :root { --card-padding:24px; } .report-shell { padding:32px 24px 48px; } }
+@media(max-width:767px) {
+  .report-shell { padding:24px 20px 40px; }
+  h1 { font-size:28px; } h2 { font-size:24px; } h3 { font-size:20px; }
+  .subtitle { font-size:13px; }
+  .report-meta { grid-template-columns:1fr; gap:12px; }
+  .report-section { margin:20px 0; }
+  .tab-nav { gap:8px; margin-top:0; }
+  html { scroll-padding-top:132px; }
+  .tab-nav a { flex-basis:calc(50% - 8px); padding:8px 20px; font-size:13px; }
+  .metrics,.swot-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .metric,.swot { padding:24px; }
+  .chart { padding:16px; }
+  .chart .unit { float:none; display:block; margin:4px 0; }
+}
+@media print {
+  @page { size:A4; margin:16mm; }
+  body { background:white; font-size:10pt; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .report-shell { max-width:none; padding:0; }
+  h1 { font-size:24pt; } h2 { font-size:18pt; } h3 { font-size:14pt; }
+  .report-section { padding:20px 0; margin:20px 0; border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; }
+  .report-section[hidden] { display:block!important; }
+  .tab-nav,.skip-link,.company-list-link { display:none!important; }
+  .report-meta { grid-template-columns:1.2fr 1fr .7fr; }
+  .metrics { grid-template-columns:repeat(3,1fr); gap:12px; }
+  .metric { padding:14px; box-shadow:none; }.metric-value { font-size:22pt; }
+  .swot-grid { grid-template-columns:1fr 1fr; gap:12px; }.swot { box-shadow:none; }
+  .table-scroll { overflow:visible; border:0; } table { min-width:0!important; table-layout:fixed; font-size:8.5pt; }
+  thead { display:table-header-group; } th,td { padding:8px; overflow-wrap:anywhere; }
+  tr,.metric,.swot { break-inside:avoid; } h2,h3,h4,figcaption { break-after:avoid; }
+  p { orphans:3; widows:3; }.chart { padding:14px; break-inside:avoid; }.chart svg { max-height:230px; }
+  .chart-data,.context { font-size:8pt; }.sources { break-before:page; }.source-list>li { break-inside:avoid; }
+  .report-footer { font-size:8pt; } a { text-decoration:none; color:inherit; }
+}
+/* Shared report header: canonical company-report spacing and typography. */
+.shell { max-width:1120px; margin:0 auto; padding:48px 40px 64px; }
+.cover { padding:0 0 24px; border-bottom:1px solid var(--line); }
+.cover .eyebrow { margin:0 0 12px; color:#a1a1aa; font-size:10px; font-weight:500; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; }
+.cover h1 { margin:0; color:var(--heading); font-family:Pretendard,Inter,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; font-size:32px; font-weight:500; line-height:1.3; letter-spacing:-.025em; }
+.cover .report-meta { display:grid; grid-template-columns:1fr .6fr; gap:24px; margin:12px 0 0; }
+.cover .report-meta div { min-width:0; }
+.cover .report-meta dt { margin:0 0 4px; color:#a1a1aa; font-size:10px; font-weight:400; letter-spacing:.05em; line-height:1.65; }
+.cover .report-meta dd { margin:0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.5; }
+.cover .header-note { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+@media(max-width:1023px) { .shell { padding:32px 24px 48px; } }
+@media(max-width:767px) { .shell { padding:24px 20px 40px; }.cover h1 { font-size:28px; }.cover .report-meta { grid-template-columns:1fr; gap:12px; } }
+@media print { .shell { max-width:none; padding:0; }.cover h1 { font-size:24pt; }.cover .report-meta { grid-template-columns:1fr .6fr; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#report-content">본문으로 바로 가기</a>
+<div class="report-shell">
+<!-- offline-company-report:backnav:v1 --><a class="back-link" href="../../jobs/job-rocket-growth-catalog-quality-pm/index.html" aria-label="로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM) 지원 작업으로 돌아가기"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5"/></svg><span>뒤로</span></a><!-- /offline-company-report:backnav:v1 -->
+<nav class="tab-nav" aria-label="보고서 상세 분석"><a id="tab-basic" href="#basic" data-tab>기본 조사</a><a id="tab-ai" href="#ai" data-tab>AI 동향분석</a><a id="tab-global" href="#global" data-tab>글로벌 분석</a><a id="tab-hiring" href="#hiring" data-tab>채용 전략</a></nav>
+<header class="cover">
+<p class="eyebrow">기업조사</p>
+<h1>쿠팡</h1>
+<dl class="report-meta"><div><dt>지원 직무</dt><dd>로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM)</dd></div><div><dt>기준일</dt><dd>2026-12-30</dd></div></dl>
+</header>
+
+<main id="report-content" tabindex="-1">
+<div class="report-panels"><section id="basic" class="report-section" aria-labelledby="tab-basic" data-panel><h2 id="heading-basic" class="visually-hidden">기본 조사</h2><section id="summary" class="report-summary" aria-labelledby="heading-summary"><div class="section-kicker">SUMMARY</div><h3 id="heading-summary">핵심 요약</h3><p class="subtitle">로켓그로스 카탈로그 품질 PM 직무 맞춤 조사 · 기준일 2026-12-30</p><p class="report-identity">기업 ID: company-쿠팡-72d843ae8451 · 보고서 ID: report-f002df6962fa</p><div class="report-group"><div class="block block-paragraph"><p>쿠팡은 뉴욕증권거래소 상장사 Coupang, Inc.(NYSE: CPNG)의 한국 사업이 중심인 커머스 기업으로, 공식 소개는 한국 활성고객 2,500만 명 이상과 시애틀 본사를 밝힌다. 사업은 소매, 음식배달, 영상 스트리밍, 핀테크로 설명되며 브랜드는 Coupang, Eats, Play, Rocket Now, Farfetch다.</p><div class="context"> <span class="citations"><a href="#source-coupang-why" aria-label="출처 1">[1]</a> <a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>이 직무의 중심은 로켓그로스 판매자가 등록한 상품 정보와 카탈로그 품질이다. 공고는 그룹핑·머지·번들 품질 문제가 고객 경험과 로켓그로스 비즈니스 지표에 주는 영향을 정량화하고, 정책·프로세스·시스템 개선과 품질 KPI 정의를 주도할 Program Manager를 찾는다.</p><div class="context"> <span class="citations"><a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div><div class="block block-paragraph"><p>2025년 연결 매출은 345억 3,400만 달러, 영업이익은 4억 7,300만 달러였다. 핵심 한국 소매인 Product Commerce가 매출 대부분을 차지하고, Developing Offerings는 성장과 손실을 함께 안고 있다. 2026년은 매출 성장이 이어지나 사고·화재 등 비용으로 수익성이 압박받는 해로 읽힌다.</p><div class="context"> <span class="citations"><a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a> <a href="#source-coupang-q3-2026" aria-label="출처 4">[4]</a></span></div></div></div></section><div class="report-group"><div class="block block-heading"><h3>1. 사업 내용</h3></div><div class="block block-paragraph"><p>로켓배송은 와우멤버에게 수백만 개 상품을 연중 무료배송하는 대표 서비스로 소개되며, 자정까지 주문하면 오전 7시까지, 주문의 99%가 하루 내 도착한다고 공식 페이지가 설명한다. 로켓프레시는 신선식품을 몇 시간 내 배송하고, 쿠팡이츠·Rocket Now는 음식배달, 쿠팡플레이는 스트리밍, 로켓직구는 국경간 소매를 맡는다.</p><div class="context"> <span class="citations"><a href="#source-coupang-what" aria-label="출처 5">[5]</a></span></div></div><div class="block block-paragraph"><p>로켓그로스는 판매자가 상품만 등록·입고하면 쿠팡이 포장, 배송, CS, 교환·반품까지 전담하는 풀필먼트 모델이다. 계정 생성, 서비스 계약·승인, 상품 등록, 바코드 부착 후 입고 순으로 온보딩이 안내된다. 판매자에게는 물류 부담이 줄지만, 상품 등록 품질이 노출과 판매 기회를 좌우한다.</p><div class="context"> <span class="citations"><a href="#source-coupang-marketplace" aria-label="출처 6">[6]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>2. 재무 분석</h3></div><div class="block block-table"><div class="table-scroll" tabindex="0" role="region" aria-labelledby="block-basic-4-caption"><table><caption id="block-basic-4-caption">비교 자료</caption><thead><tr><th scope="col">항목 · Coupang, Inc. 연결, 백만 달러</th><th scope="col">2023</th><th scope="col">2024</th><th scope="col">2025</th></tr></thead><tbody><tr><th scope="row">매출</th><td>24,383</td><td>30,268</td><td>34,534</td></tr><tr><th scope="row">영업이익</th><td>473</td><td>436</td><td>473</td></tr></tbody></table></div><div class="context"> <span class="citations"><a href="#source-coupang-ir-2023" aria-label="출처 7">[7]</a> <a href="#source-coupang-ir-2024" aria-label="출처 8">[8]</a> <a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>2025년 Product Commerce 매출은 295억 9,200만 달러, 세그먼트 조정 EBITDA는 24억 8,500만 달러였고 Developing Offerings 매출은 49억 4,200만 달러, 세그먼트 조정 EBITDA는 -9억 9,500만 달러였다. 로켓그로스 단독 매출·이익은 별도 공시되지 않아 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>2026년 3분기 매출은 99억 6,200만 달러로 전년 동기 대비 보고기준 7% 늘었다. 다만 2026년 4분기 실적은 기준일 현재 미발표이며, 한국 법인 단독 실적은 이 조사에서 확인하지 못했다.</p><div class="context"> <span class="citations"><a href="#source-coupang-q3-2026" aria-label="출처 4">[4]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>3. 경쟁사 및 포지셔닝</h3></div><div class="block block-paragraph"><p>쿠팡의 포지셔닝은 직매입 로켓배송의 속도와 와우멤버십 혜택을 축으로, 판매자 풀필먼트인 로켓그로스와 음식배달·콘텐츠를 한 계정 경험으로 묶는 데 있다. 카탈로그 품질은 이 구조에서 검색·추천 노출과 반품·CS 비용을 동시에 좌우하므로, 단순 등록 운영이 아니라 플랫폼 신뢰의 문제로 다뤄진다.</p><div class="context"> <span class="citations"><a href="#source-coupang-what" aria-label="출처 5">[5]</a> <a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>4. SWOT</h3></div><div class="block block-swot"><div class="swot-grid"><article class="swot swot-strengths"><h4>강점</h4><ul><li>로켓배송·와우멤버십 기반의 대규모 한국 고객 접점</li><li>직매입과 판매자 풀필먼트를 함께 운영하는 커머스 구조</li></ul></article><article class="swot swot-weaknesses"><h4>약점</h4><ul><li>Developing Offerings의 손실과 신규 사업 투자 부담</li><li>카탈로그 품질 오류가 CS·반품 비용으로 직결되는 구조</li></ul></article><article class="swot swot-opportunities"><h4>기회</h4><ul><li>로켓그로스 판매자 확대와 카탈로그 품질 시스템화</li><li>LLM·멀티모달 모델을 활용한 상품 정보 이해 고도화</li></ul></article><article class="swot swot-threats"><h4>위협</h4><ul><li>개인정보 사고·물류 사고 등 신뢰와 비용 리스크</li><li>판매자 생태계 품질 기준을 둘러싼 분쟁 가능성</li></ul></article></div><div class="context"> <span class="citations"><a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a> <a href="#source-coupang-ai" aria-label="출처 9">[9]</a> <a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>5. 최근 이슈</h3></div><div class="block block-paragraph"><p>2025년 4분기 데이터 사고와 2026년 물류센터 화재 비용 등이 수익성에 영향을 준 것으로 공시·보도됐다. 세부 조정 내역은 공식 발표 원문 대조가 더 필요해 이 보고서에서는 확정 수치로 확장하지 않는다.</p><div class="context"> <span class="citations"><a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a></span></div></div></div></section><section id="ai" class="report-section" aria-labelledby="tab-ai" data-panel><h2 id="heading-ai" class="visually-hidden">AI 분석</h2><div class="report-group"><div class="block block-heading"><h3>검색·추천·카탈로그의 ML</h3></div><div class="block block-paragraph"><p>공식 엔지니어링 블로그는 검색, 광고, 카탈로그, 추천 영역에서 ML/AI를 heavily 사용해 왔고 가격·운송·물류 의사결정에도 ML이 쓰인다고 밝힌다. 모델은 추천 시스템, 콘텐츠 이해, 예측 모델로 나뉘며 콘텐츠 이해 모델은 상품 카탈로그 텍스트·이미지와 리뷰·쿼리를 다룬다.</p><div class="context"> <span class="citations"><a href="#source-coupang-ai" aria-label="출처 9">[9]</a></span></div></div><div class="block block-paragraph"><p>이미지와 텍스트를 함께 모델링하는 vision-language 임베딩이 광고 검색, 유사 상품 검색, 추천 피처에 쓰이고, 상품명 번역, 이미지 품질 개선, 리뷰 요약, 키워드 생성도 LLM 적용 사례로 제시된다. 따라서 상품명·이미지·속성·카테고리 품질은 검색 relevance와 추천 품질의 상한을 결정하는 입력 데이터 품질 문제다.</p><div class="context"> <span class="citations"><a href="#source-coupang-ai" aria-label="출처 9">[9]</a></span></div></div><div class="block block-paragraph"><p>카탈로그 그룹핑·머지 알고리즘의 세부 기준, 아이템위너 선정 로직, 내부 품질 KPI와 오류율은 공개 자료에서 확인되지 않아 미확인이다. 확인할 질문은 자동 판정과 사람 검수의 경계, 오판 비용을 어떻게 관리하는지 확인하는 것이 핵심 질문이 된다.</p><div class="context"> <span class="citations"><a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div></section><section id="global" class="report-section" aria-labelledby="tab-global" data-panel><h2 id="heading-global" class="visually-hidden">글로벌 분석</h2><div class="report-group"><div class="block block-heading"><h3>미국 상장·대만·Farfetch</h3></div><div class="block block-paragraph"><p>Coupang, Inc.는 NYSE 상장, 시애틀 본사로 소개되며 한국 법인 Coupang Corp.는 자회사다. Farfetch는 2024년 1월 말 자산 인수 완료 후 Developing Offerings에 포함됐고, 대만 로켓배송과 일본 Rocket Now도 성장 사업으로 다뤄진다.</p><div class="context"> <span class="citations"><a href="#source-coupang-why" aria-label="출처 1">[1]</a> <a href="#source-coupang-ir-2025" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>지역별 매출 비중의 공식 표는 이 조사에서 원문 대조를 마치지 못해 미확인으로 남긴다. 다만 직무 자체는 한국 로켓그로스 카탈로그를 대상으로 하며, 우대사항에 영어 글로벌 협업 역량이 포함돼 있어 글로벌 조직과의 협업 가능성을 시사한다.</p><div class="context"> <span class="citations"><a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div></section><section id="hiring" class="report-section" aria-labelledby="tab-hiring" data-panel><h2 id="heading-hiring" class="visually-hidden">채용 전략</h2><div class="report-group"><div class="block block-heading"><h3>회사와 부서의 과제</h3></div><div class="block block-paragraph"><p>로켓그로스 카탈로그 조직의 과제는 잘못 묶인 그룹핑·머지, 번들·옵션·속성 오류가 고객 경험과 판매자 노출, CS·반품 비용에 주는 영향을 데이터로 정의하고 정책·프로세스·시스템으로 줄이는 것이다. 공고는 품질 KPI 정의와 중장기 로드맵까지 요구한다.</p><div class="context"> <span class="citations"><a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>포지션의 역할</h3></div><div class="block block-paragraph"><p>이 역할은 모델을 직접 개발하는 자리라기보다, 품질 문제를 구조화하고 영향도를 정량화해 Product·Engineering·Data Science/Analytics·Catalog Policy·사업팀의 우선순위를 정렬하는 Program Manager에 가깝다. 자격은 관련 경력 3년 이상과 SQL·Excel 분석이며, 카탈로그·메타데이터·검색/추천 품질 경험이 우대다.</p><div class="context"> <span class="citations"><a href="#source-coupang-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>공식 인재상</h3></div><div class="block block-paragraph"><p>공식 채용 페이지는 고객을 모든 의사결정의 시작과 끝으로 두는 원칙, 다양한 관점과 투명한 cross-functional 협업, 위계와 직함을 줄인 개방적 업무공간을 내세운다. 내부 면접 기준표는 공개되지 않아 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-coupang-why" aria-label="출처 1">[1]</a></span></div></div></div></section></div>
+<section class="sources" id="sources" aria-labelledby="heading-sources"><p class="section-kicker">REFERENCES</p><h2 id="heading-sources">출처와 확인 범위</h2><ol class="source-list"><li id="source-coupang-why"><span class="source-number">[1]</span><div><a href="https://www.coupang.jobs/en/why-coupang/" rel="noreferrer">Why work at Coupang?</a><p>Coupang Careers · 발행일 2026-12-30 · 위치 법인·상장·문화 소개 (발행일 미상, 확인일)</p><span class="source-url">https://www.coupang.jobs/en/why-coupang/</span></div></li><li id="source-coupang-ir-2025"><span class="source-number">[2]</span><div><a href="https://ir.aboutcoupang.com/news-events/news/news-details/2026/Coupang-Announces-Results-for-Fourth-Quarter-2025/default.aspx" rel="noreferrer">Coupang Announces Results for Fourth Quarter 2025</a><p>Coupang IR · 발행일 2026-02-26 · 위치 2025년 연간·세그먼트 실적</p><span class="source-url">https://ir.aboutcoupang.com/news-events/news/news-details/2026/Coupang-Announces-Results-for-Fourth-Quarter-2025/default.aspx</span></div></li><li id="source-coupang-jd"><span class="source-number">[3]</span><div><a href="https://www.coupang.jobs/kr/jobs/8492364/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%83%81%ED%92%88-%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8-%ED%92%88%EC%A7%88-%EA%B0%9C%EC%84%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%A4%EB%8B%88%EC%A0%80-pm/" rel="noreferrer">[쿠팡] 로켓그로스 상품·카탈로그 품질 개선 프로그램 매니저 (PM)</a><p>Coupang Careers · 발행일 2026-12-22 · 위치 공식 채용 공고</p><span class="source-url">https://www.coupang.jobs/kr/jobs/8492364/%EC%BF%A0%ED%8C%A1-%EB%A1%9C%EC%BC%93%EA%B7%B8%EB%A1%9C%EC%8A%A4-%EC%83%81%ED%92%88-%EC%B9%B4%ED%83%88%EB%A1%9C%EA%B7%B8-%ED%92%88%EC%A7%88-%EA%B0%9C%EC%84%A0-%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8-%EB%A7%A4%EB%8B%88%EC%A0%80-pm/</span></div></li><li id="source-coupang-q3-2026"><span class="source-number">[4]</span><div><a href="https://www.tradingview.com/news/business_wire:89bc66954d638:0-coupang-announces-results-for-third-quarter-2026/" rel="noreferrer">Coupang Announces Results for Third Quarter 2026</a><p>Business Wire · 발행일 2026-11-03 · 위치 2026년 3분기 매출</p><span class="source-url">https://www.tradingview.com/news/business_wire:89bc66954d638:0-coupang-announces-results-for-third-quarter-2026/</span></div></li><li id="source-coupang-what"><span class="source-number">[5]</span><div><a href="https://www.aboutcoupang.com/what-we-do/" rel="noreferrer">What We Do</a><p>About Coupang · 발행일 2026-12-30 · 위치 로켓배송·와우멤버십·서비스 소개 (발행일 미상, 확인일)</p><span class="source-url">https://www.aboutcoupang.com/what-we-do/</span></div></li><li id="source-coupang-marketplace"><span class="source-number">[6]</span><div><a href="https://marketplace.coupang.com/mba/fulfillment" rel="noreferrer">쿠팡 배송 방법 및 로켓그로스 비교</a><p>쿠팡 마켓플레이스 · 발행일 2026-12-30 · 위치 로켓그로스 정의·온보딩 (발행일 미상, 확인일)</p><span class="source-url">https://marketplace.coupang.com/mba/fulfillment</span></div></li><li id="source-coupang-ir-2023"><span class="source-number">[7]</span><div><a href="https://s206.q4cdn.com/919117365/files/doc_news/2024/02/1/2023-Q4_Earnings-Release_Final.pdf" rel="noreferrer">Coupang Announces Results for Fourth Quarter 2023</a><p>Coupang IR · 발행일 2024-02-27 · 위치 2023년 연간 실적</p><span class="source-url">https://s206.q4cdn.com/919117365/files/doc_news/2024/02/1/2023-Q4_Earnings-Release_Final.pdf</span></div></li><li id="source-coupang-ir-2024"><span class="source-number">[8]</span><div><a href="https://www.sec.gov/Archives/edgar/data/0001834584/000183458425000028/cpng-12312024ex991.htm" rel="noreferrer">Coupang Announces Results for Fourth Quarter 2024</a><p>SEC Exhibit 99.1 · 발행일 2025-02-25 · 위치 2024년 연간 실적</p><span class="source-url">https://www.sec.gov/Archives/edgar/data/0001834584/000183458425000028/cpng-12312024ex991.htm</span></div></li><li id="source-coupang-ai"><span class="source-number">[9]</span><div><a href="https://www.coupang.jobs/en/life-at-coupang/engineering-blog/accelerating-coupang-s-ai-journey-with-llms/" rel="noreferrer">Accelerating Coupang’s AI Journey with LLMs</a><p>Coupang Careers Engineering Blog · 발행일 2024-10-15 · 위치 검색·광고·카탈로그·추천 ML, LLM 활용</p><span class="source-url">https://www.coupang.jobs/en/life-at-coupang/engineering-blog/accelerating-coupang-s-ai-journey-with-llms/</span></div></li></ol></section>
+</main>
+<footer class="report-footer">이 보고서는 입력 JSON의 본문·수치·출처를 보존하는 오프라인 문서입니다. 미확인 수치는 0으로 대체하지 않습니다. 인쇄 또는 PDF 저장 시 모든 분석 영역이 포함됩니다.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var nav = document.querySelector('.tab-nav');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('href').slice(1)); });
+  if (!nav || tabs.length !== 4 || panels.some(function (panel) { return !panel; })) return;
+  function activate(index, focus, resetScroll) {
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+    // Only deliberate tab selection resets reading position; hash/history restoration stays native.
+    if (resetScroll) window.scrollTo(0, 0);
+  }
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', function (event) {
+      event.preventDefault();
+      activate(index, false, true);
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + panels[index].id);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === ' ' || event.key === 'Enter') next = index;
+      else return;
+      event.preventDefault();
+      activate(next, true, true);
+    });
+  });
+  function activateHash() {
+    if (window.location.hash === "#summary") { activate(0, false); return; }
+    var index = panels.findIndex(function (panel) { return '#' + panel.id === window.location.hash; });
+    if (index >= 0) activate(index, false);
+  }
+  activate(0, false);
+  activateHash();
+  window.addEventListener('hashchange', activateHash);
+}());
+</script>
+</body>
+</html>
+
