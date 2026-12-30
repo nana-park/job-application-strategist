@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ko">
+<!-- offline-company-report:bundle:v1 -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>카카오 기업 조사</title>
+<style>
+@font-face { font-family:'Pretendard'; font-style:normal; font-weight:100 900; font-display:swap; src:url('../../../assets/fonts/PretendardVariable.woff2') format('woff2'); }
+.back-link { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin:0 0 20px; font-size:13px; line-height:14px; font-weight:500; color:var(--muted); text-decoration:none; }
+.back-link svg { display:block; flex:0 0 14px; width:14px; height:14px; }
+.back-link span { display:block; line-height:14px; }
+.back-link:hover { color:var(--heading); text-decoration:underline; }
+@media print { .back-link { display:none!important; } }
+/* Portfolio source: breadme 7a029aaf, active HomeExperience / Contact Domain
+   cards. Report tabs, tables and chart palette are documented adaptations. */
+:root {
+  --page: #ffffff;
+  --surface: #f9fafb;
+  --ink: #1a1a1a;
+  --heading: #18181b;
+  --body: #27272a;
+  --muted: #71717a;
+  --label: #a1a1aa;
+  --line: #e5e7eb;
+  --focus: #145dcc;
+  --accent: #d4a574;
+  --font-sans: 'Pretendard', 'Inter', 'Apple SD Gothic Neo', 'Malgun Gothic', system-ui, sans-serif;
+  --card-radius: 8px;
+  --card-padding: 32px;
+  --shadow: 0 1px 2px 0 rgb(0 0 0 / 5%);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: auto; scroll-padding-top: 88px; }
+body { margin: 0; min-width: 0; background: var(--page); color: var(--body); font: 14px/1.65 var(--font-sans); word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+/* Enabled actions use a hand cursor; text inputs and passive cards keep defaults. */
+a[href]:not([aria-disabled="true"]), button:enabled:not([aria-disabled="true"]),
+select:enabled:not([aria-disabled="true"]), [role="tab"]:not([aria-disabled="true"]),
+input[type="button"]:enabled, input[type="submit"]:enabled, input[type="reset"]:enabled { cursor: pointer; }
+button:disabled, select:disabled, input:disabled, [aria-disabled="true"] { cursor: default; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: absolute; top: -100px; left: 16px; padding: 10px 16px; color: white; background: var(--ink); border-radius: 4px; z-index: 30; }
+.skip-link:focus { top: 16px; }
+.report-shell { max-width: 1120px; margin: 0 auto; padding: 48px 40px 64px; }
+.company-list-link { display:inline-flex; min-height:36px; align-items:center; margin:0 0 12px; color:var(--muted); font-size:12px; text-decoration:none; }
+.company-list-link:hover { color:var(--heading); text-decoration:underline; }
+.cover { padding: 0 0 24px; border-bottom: 1px solid var(--line); }
+.eyebrow, .section-kicker { margin: 0 0 12px; color: var(--label); font-size: 10px; font-weight: 500; letter-spacing: .2em; line-height: 1.5; text-transform: uppercase; }
+h1,h2,h3,h4 { color: var(--heading); font-family: var(--font-sans); letter-spacing: -.025em; }
+h1 { font-size: 32px; font-weight: 500; line-height: 1.3; margin: 0; }
+h2 { font-size: 28px; font-weight: 500; line-height: 1.5; margin: 0 0 24px; }
+h3 { font-size: 22px; font-weight: 400; line-height: 1.5; margin: 28px 0 12px; }
+h4 { font-size: 17px; font-weight: 500; line-height: 1.3; margin: 20px 0 8px; }
+.subtitle { max-width: 800px; color: var(--muted); font-size: 14px; font-weight: 300; line-height: 1.5; margin: 12px 0 24px; }
+.report-meta { display: grid; grid-template-columns: 1.1fr 1fr .6fr; gap: 24px; margin: 0; }
+.report-meta div { min-width: 0; }
+.report-meta dt { color: var(--label); font-size: 10px; font-weight: 500; letter-spacing: .05em; margin-bottom: 4px; }
+.report-identity { font-size:10px; color:var(--muted); margin:16px 0 0; overflow-wrap:anywhere; }
+.report-meta dd { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.synthetic-notice { padding: 12px 16px; margin: 20px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; color: #52525b; font-size: 12px; }
+.report-section { padding:0; margin:24px 0; }
+.report-section[hidden] { display: none; }
+.report-summary { padding:0; margin:0 0 24px; }
+.report-summary h3 { margin-top: 0; }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.report-group { margin:20px 0; padding:24px; border:1px solid var(--line); border-radius:8px; background:white; }
+.report-group > .block:first-child { margin-top:0; }
+.report-group > .block:last-child { margin-bottom:0; }
+.report-group > .block + .block-heading { margin-top:24px; }
+.report-group > .block-heading > h3,.report-group > .block-heading > h4 { margin-top:0; }
+.report-group > .block:first-child > h3,.report-group > .block:first-child > h4 { margin-top:0; }
+/* Logical sections carry the single card border; nested data stays lightweight. */
+.report-group .metric,.report-group .chart,.report-group .swot { border:0; border-radius:0; box-shadow:none; padding:0; }
+.report-group .metrics,.report-group .swot-grid { gap:20px; }
+@media(max-width:767px) { .report-group { padding:20px; margin:16px 0; }.report-group > .block + .block-heading { margin-top:20px; } }
+@media print { .report-group { padding:16px 0; border:0; border-top:1px solid var(--line); border-radius:0; }.report-section { border:0!important; } }
+p { margin: 8px 0; }
+ul,ol { padding-left: 20px; }
+li { margin: 4px 0; padding-left: 2px; }
+.block { margin: 16px 0; }
+.block-heading { margin-bottom: 8px; }
+.block-paragraph p { white-space: pre-line; }
+.context { color: var(--muted); font-size: 11px; line-height: 1.6; margin: 8px 0 0; }
+.context b { font-weight: 500; }
+.citations { display: inline-flex; gap: 4px; vertical-align: baseline; white-space: nowrap; }
+.citations a { font-size: 11px; font-weight: 500; color: #52525b; text-decoration: none; }
+.citations a:hover { text-decoration: underline; }
+/* Reuse the active portfolio project-detail pill-tab style; add report hit areas. */
+.tab-nav { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 16px; margin: 0 0 24px; padding: 12px 0; background: #fff; border-bottom: 1px solid var(--line); }
+.tab-nav a { display: inline-flex; flex: 1 1 160px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 20px; border: 1px solid transparent; border-radius: 999px; color: #71717a; background: white; font-size: 14px; font-weight: 600; letter-spacing: -.025em; line-height: 1.5; text-decoration: none; }
+.tab-nav a:hover { background: #f3f4f6; color: #18181b; }
+.tab-nav a[aria-selected="true"] { background: #000000; border-color: #000000; color: white; }
+.tab-nav a[aria-selected="true"]:hover { background: #2a2a2a; }
+.metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(200px,100%),1fr)); gap: 24px; }
+.metric { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 24px; box-shadow: var(--shadow); }
+.metric-label { margin: 0; color: var(--muted); font-size: 12px; font-weight: 500; line-height: 1.5; }
+.metric-value { margin: 8px 0; color: var(--ink); font-size: 28px; font-weight: 500; letter-spacing: -.025em; line-height: 1.3; }
+.metric-value span { margin-left: 4px; font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.metric-detail { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.metric .context { font-size: 10px; }
+.table-scroll { max-width: 100%; overflow-x: auto; margin: 16px 0; border: 1px solid var(--line); border-radius: 8px; background: white; }
+table { width: 100%; min-width: 480px; border-collapse: collapse; text-align: left; font-size: 13px; line-height: 1.6; }
+caption { padding: 12px 16px; text-align: left; color: var(--muted); font-size: 12px; border-bottom: 1px solid var(--line); }
+thead { background: var(--surface); color: var(--ink); }
+th,td { padding: 12px 16px; vertical-align: top; border-bottom: 1px solid var(--line); }
+th { font-weight: 500; }
+tbody th { color: var(--ink); }
+tbody tr:last-child>* { border-bottom: 0; }
+.chart { margin: 24px 0 16px; padding: 24px; background: white; border: 1px solid var(--line); border-radius: 8px; }
+.chart figcaption { color: var(--ink); font-size: 14px; font-weight: 500; }
+.unit { float: right; margin-left: 12px; color: var(--muted); font-size: 11px; font-weight: 400; }
+.chart svg { display: block; width: 100%; height: auto; max-width: 850px; margin: 16px auto; overflow: visible; }
+.chart text { font-family: var(--font-sans); font-size: 13px; fill: var(--body); }
+.chart .chart-label,.chart .missing { font-size: 12px; }
+.chart .missing { fill: var(--muted); }
+.axis { stroke: #d4d4d8; stroke-width: 1; }
+.bar-0,.dot { fill: #1a1a1a; }
+.bar-1 { fill: #71717a; }
+.bar-2 { fill: #d4a574; }
+.trend,.zero { stroke: #1a1a1a; stroke-width: 3; }
+.chart .table-scroll { margin-bottom: 0; }
+.chart-data { font-size: 12px; }
+.chart-data th,.chart-data td { padding: 8px 12px; }
+.chart-data .context { margin: 0; }
+.chart-data caption { font-size: 11px; }
+.empty-chart { padding: 20px; color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; font-size: 12px; text-align: center; }
+.swot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.swot { padding: 24px; border: 1px solid var(--line); border-radius: 8px; background: white; box-shadow: var(--shadow); }
+.swot h4 { margin: 0 0 12px; font-size: 17px; font-weight: 500; }
+.swot ul { font-size: 13px; line-height: 1.6; margin: 0; }
+.sources { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.sources h2 { font-size: 24px; }
+.source-list { list-style: none; padding: 0; }
+.source-list>li { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 13px; scroll-margin-top: 16px; }
+.source-number { min-width: 28px; color: var(--muted); font-weight: 500; }
+.source-list p { margin: 4px 0; font-size: 11px; color: var(--muted); }
+.source-url { font-size: 11px; color: var(--muted); word-break: break-all; }
+.report-footer { margin-top: 24px; color: var(--muted); font-size: 11px; }
+.donut-legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; }
+.legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+.legend-0 { background: #1a1a1a; }.legend-1 { background: #71717a; }.legend-2 { background: #d4a574; }.legend-3 { background: #a1a1aa; }
+@media(max-width:1023px) { :root { --card-padding:24px; } .report-shell { padding:32px 24px 48px; } }
+@media(max-width:767px) {
+  .report-shell { padding:24px 20px 40px; }
+  h1 { font-size:28px; } h2 { font-size:24px; } h3 { font-size:20px; }
+  .subtitle { font-size:13px; }
+  .report-meta { grid-template-columns:1fr; gap:12px; }
+  .report-section { margin:20px 0; }
+  .tab-nav { gap:8px; margin-top:0; }
+  html { scroll-padding-top:132px; }
+  .tab-nav a { flex-basis:calc(50% - 8px); padding:8px 20px; font-size:13px; }
+  .metrics,.swot-grid { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .metric,.swot { padding:24px; }
+  .chart { padding:16px; }
+  .chart .unit { float:none; display:block; margin:4px 0; }
+}
+@media print {
+  @page { size:A4; margin:16mm; }
+  body { background:white; font-size:10pt; line-height:1.6; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .report-shell { max-width:none; padding:0; }
+  h1 { font-size:24pt; } h2 { font-size:18pt; } h3 { font-size:14pt; }
+  .report-section { padding:20px 0; margin:20px 0; border:0; border-top:1px solid var(--line); border-radius:0; box-shadow:none; }
+  .report-section[hidden] { display:block!important; }
+  .tab-nav,.skip-link,.company-list-link { display:none!important; }
+  .report-meta { grid-template-columns:1.2fr 1fr .7fr; }
+  .metrics { grid-template-columns:repeat(3,1fr); gap:12px; }
+  .metric { padding:14px; box-shadow:none; }.metric-value { font-size:22pt; }
+  .swot-grid { grid-template-columns:1fr 1fr; gap:12px; }.swot { box-shadow:none; }
+  .table-scroll { overflow:visible; border:0; } table { min-width:0!important; table-layout:fixed; font-size:8.5pt; }
+  thead { display:table-header-group; } th,td { padding:8px; overflow-wrap:anywhere; }
+  tr,.metric,.swot { break-inside:avoid; } h2,h3,h4,figcaption { break-after:avoid; }
+  p { orphans:3; widows:3; }.chart { padding:14px; break-inside:avoid; }.chart svg { max-height:230px; }
+  .chart-data,.context { font-size:8pt; }.sources { break-before:page; }.source-list>li { break-inside:avoid; }
+  .report-footer { font-size:8pt; } a { text-decoration:none; color:inherit; }
+}
+/* Shared report header: canonical company-report spacing and typography. */
+.shell { max-width:1120px; margin:0 auto; padding:48px 40px 64px; }
+.cover { padding:0 0 24px; border-bottom:1px solid var(--line); }
+.cover .eyebrow { margin:0 0 12px; color:#a1a1aa; font-size:10px; font-weight:500; letter-spacing:.2em; line-height:1.5; text-transform:uppercase; }
+.cover h1 { margin:0; color:var(--heading); font-family:Pretendard,Inter,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif; font-size:32px; font-weight:500; line-height:1.3; letter-spacing:-.025em; }
+.cover .report-meta { display:grid; grid-template-columns:1fr .6fr; gap:24px; margin:12px 0 0; }
+.cover .report-meta div { min-width:0; }
+.cover .report-meta dt { margin:0 0 4px; color:#a1a1aa; font-size:10px; font-weight:400; letter-spacing:.05em; line-height:1.65; }
+.cover .report-meta dd { margin:0; color:var(--muted); font-size:12px; font-weight:400; line-height:1.5; }
+.cover .header-note { margin:12px 0 0; color:var(--muted); font-size:12px; line-height:1.5; }
+@media(max-width:1023px) { .shell { padding:32px 24px 48px; } }
+@media(max-width:767px) { .shell { padding:24px 20px 40px; }.cover h1 { font-size:28px; }.cover .report-meta { grid-template-columns:1fr; gap:12px; } }
+@media print { .shell { max-width:none; padding:0; }.cover h1 { font-size:24pt; }.cover .report-meta { grid-template-columns:1fr .6fr; } }
+
+</style>
+</head>
+<body>
+<a class="skip-link" href="#report-content">본문으로 바로 가기</a>
+<div class="report-shell">
+<!-- offline-company-report:backnav:v1 --><a class="back-link" href="../../jobs/job-product-designer-ai/index.html" aria-label="Product Designer (경력) 지원 작업으로 돌아가기"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m10 3-5 5 5 5"/></svg><span>뒤로</span></a><!-- /offline-company-report:backnav:v1 -->
+<nav class="tab-nav" aria-label="보고서 상세 분석"><a id="tab-basic" href="#basic" data-tab>기본 조사</a><a id="tab-ai" href="#ai" data-tab>AI 동향분석</a><a id="tab-global" href="#global" data-tab>글로벌 분석</a><a id="tab-hiring" href="#hiring" data-tab>채용 전략</a></nav>
+<header class="cover">
+<p class="eyebrow">기업조사</p>
+<h1>카카오</h1>
+<dl class="report-meta"><div><dt>지원 직무</dt><dd>Product Designer (경력)</dd></div><div><dt>기준일</dt><dd>2026-12-30</dd></div></dl>
+</header>
+
+<main id="report-content" tabindex="-1">
+<div class="report-panels"><section id="basic" class="report-section" aria-labelledby="tab-basic" data-panel><h2 id="heading-basic" class="visually-hidden">기본 조사</h2><section id="summary" class="report-summary" aria-labelledby="heading-summary"><div class="section-kicker">SUMMARY</div><h3 id="heading-summary">핵심 요약</h3><p class="subtitle">카카오톡 AI 프로덕트 Product Designer 직무 맞춤 조사 · 기준일 2026-12-30</p><p class="report-identity">기업 ID: company-카카오-e23c640aec2b · 보고서 ID: report-7bc5b9e72cd2</p><div class="report-group"><div class="block block-paragraph"><p>카카오는 카카오톡을 축으로 플랫폼(톡비즈 광고·커머스, 모빌리티·페이 등 플랫폼 기타)과 콘텐츠(뮤직·스토리·미디어) 두 부문으로 실적을 공시한다. 2025년 연결 매출은 8조 991억 원, 영업이익은 7,320억 원으로 역대 최대였고, 2026년 3분기 매출은 2조 867억 원, 영업이익은 2,403억 원이었다.</p><div class="context"> <span class="citations"><a href="#source-kakao-2025" aria-label="출처 1">[1]</a> <a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>이 직무는 Kanana in Talk, ChatGPT for Kakao, 모두의 AI, 공공AI비서, PlayMCP 등 카카오톡에 임베드되는 AI 프로덕트의 UX/UI를 설계한다. 신규 인터랙션 발굴부터 컨셉·프로토타이핑·검증·제품화까지 End-to-End 수행과, 개별 AI 프로덕트 간 경험 일관성 확보가 핵심이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div><div class="block block-paragraph"><p>카카오는 2026년을 AI와 카카오톡 성장으로 전략적 기어를 전환하는 해로 제시했고, 2026년 3분기에는 카나나 스페이스를 중심으로 AI 서비스를 확장하며 월간 활성 AI 이용자 1,000만 명 달성을 기대한다고 밝혔다. 따라서 이 포지션은 실험 기능이 아니라 전사 핵심 성장축의 인터랙션 설계를 맡는다.</p><div class="context"> <span class="citations"><a href="#source-kakao-2025" aria-label="출처 1">[1]</a> <a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a></span></div></div></div></section><div class="report-group"><div class="block block-heading"><h3>1. 사업 내용</h3></div><div class="block block-paragraph"><p>2026년 3분기 플랫폼 부문 매출은 1조 2,350억 원으로 전년 동기 대비 17% 성장했고, 톡비즈는 6,329억 원, 모빌리티·페이 등이 포함된 플랫폼 기타는 6,021억 원이었다. 콘텐츠 부문은 8,517억 원으로 6% 감소해, 성장의 중심이 플랫폼에 있음을 보여준다.</p><div class="context"> <span class="citations"><a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>2026년 3분기 카카오톡 국내 평균 MAU는 4,967만 7천 명, 글로벌 MAU는 5,494만 4천 명으로 공식 실적발표 자료가 밝힌다. 국내 중심 플랫폼이라 AI 서비스의 전 연령 접근성과 쉬운 학습 비용이 설계의 핵심 제약이 된다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ir-q3-2026" aria-label="출처 4">[4]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>2. 재무 분석</h3></div><div class="block block-table"><div class="table-scroll" tabindex="0" role="region" aria-labelledby="block-basic-4-caption"><table><caption id="block-basic-4-caption">비교 자료</caption><thead><tr><th scope="col">항목 · 연결, 억 원</th><th scope="col">2024</th><th scope="col">2025</th><th scope="col">2026년 3분기</th></tr></thead><tbody><tr><th scope="row">매출</th><td>78,640</td><td>80,991</td><td>20,867</td></tr><tr><th scope="row">영업이익</th><td>4,953</td><td>7,320</td><td>2,403</td></tr></tbody></table></div><div class="context"> <span class="citations"><a href="#source-kakao-ir" aria-label="출처 5">[5]</a> <a href="#source-kakao-2025" aria-label="출처 1">[1]</a> <a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a></span></div></div><div class="block block-paragraph"><p>2025년 영업이익률은 약 9%, 2026년 3분기에는 12%로 개선됐다. 플랫폼 성장이 콘텐츠 부진을 상쇄하는 구조이며, AI 투자를 지속할 재무 기반을 플랫폼 수익성이 뒷받침한다.</p><div class="context"> <span class="citations"><a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a> <a href="#source-kakao-q2-2026" aria-label="출처 6">[6]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>3. 경쟁사 및 포지셔닝</h3></div><div class="block block-paragraph"><p>카카오의 차별점은 메신저라는 일상 접점 안에 AI를 임베드한다는 점이다. 별도 앱 설치 없이 대화 맥락에서 AI가 먼저 제안하거나, 예약·선물·결제 같은 행동으로 이어지는 경험을 설계할 수 있어, 범용 챗봇과 다른 인터랙션 문제가 생긴다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ai" aria-label="출처 7">[7]</a> <a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>4. SWOT</h3></div><div class="block block-swot"><div class="swot-grid"><article class="swot swot-strengths"><h4>강점</h4><ul><li>카카오톡이라는 대규모 일상 접점과 플랫폼 수익성 개선</li><li>자체 Kanana와 외부 ChatGPT를 함께 운영하는 이중 전략</li></ul></article><article class="swot swot-weaknesses"><h4>약점</h4><ul><li>콘텐츠 부문 매출 감소</li><li>메신저 핵심 경험 변경에 대한 이용자 반발 리스크</li></ul></article><article class="swot swot-opportunities"><h4>기회</h4><ul><li>에이전틱 AI로 주문·예약·결제 행동 완결</li><li>PlayMCP 등 MCP 생태계 확장</li></ul></article><article class="swot swot-threats"><h4>위협</h4><ul><li>개인정보·대화 데이터 활용에 대한 신뢰 문제</li><li>글로벌 AI 플랫폼과의 경쟁</li></ul></article></div><div class="context"> <span class="citations"><a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a> <a href="#source-kakao-ai" aria-label="출처 7">[7]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>5. 최근 이슈</h3></div><div class="block block-paragraph"><p>2026년 2분기 실적 발표에서 카카오는 카카오톡에서 주문·예약·결제 등 일상의 행동을 완결하는 에이전틱 AI 경험을 순차적으로 선보이겠다고 밝혔다. 3분기에는 카카오톡 어디서나 불러 사용하는 카나나 스페이스를 중심으로 확장에 속도를 낸다고 했다.</p><div class="context"> <span class="citations"><a href="#source-kakao-q2-2026" aria-label="출처 6">[6]</a> <a href="#source-kakao-q3-2026" aria-label="출처 2">[2]</a></span></div></div></div></section><section id="ai" class="report-section" aria-labelledby="tab-ai" data-panel><h2 id="heading-ai" class="visually-hidden">AI 분석</h2><div class="report-group"><div class="block block-heading"><h3>Kanana와 ChatGPT for Kakao</h3></div><div class="block block-paragraph"><p>Kanana는 사용자의 상황을 이해하고 판단·행동하는 &#x27;나를 가장 잘 아는 AI&#x27;를 지향한다. 대화 원문과 민감 데이터는 전송되지 않도록 온디바이스 AI와 서버 AI가 함께 작동하는 구조로 설계됐고, 필요한 순간 일정 안내와 유용한 정보를 먼저 제안한다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ai" aria-label="출처 7">[7]</a></span></div></div><div class="block block-paragraph"><p>ChatGPT for Kakao는 카카오톡 안에서 최신 ChatGPT를 바로 쓰는 서비스로, 예약하기·선물하기·멜론 등 카카오 도구와 연동돼 대화에서 행동으로 이어진다. 사용자 간 대화 원문은 ChatGPT 모델 학습에 사용되지 않는다고 공식 소개가 밝힌다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ai" aria-label="출처 7">[7]</a></span></div></div><div class="block block-paragraph"><p>PlayMCP는 Remote MCP 서버를 등록하는 마켓이자 테스트 플레이그라운드로, 외부 에이전트까지 포함한 생태계를 지향한다. AI Agent Builder는 여러 LLM과 MCP·Tool을 조합해 에이전트 개발 속도를 50% 이상 단축했다고 소개된다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ai" aria-label="출처 7">[7]</a></span></div></div><div class="block block-paragraph"><p>모두의 AI 서비스 톡톡박사는 2026년 12월 14일 공개됐고, Kanana와 LG AI연구원 EXAONE 등 국산 모델 기반으로 정부 혜택 안내부터 전자증명서 발급, 공공시설 예약, KTX 예매까지 지원한다. 공공AI비서가 가리키는 정확한 내부 제품 범위는 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-toktok" aria-label="출처 8">[8]</a></span></div></div><div class="block block-paragraph"><p>디자인 관점의 핵심 질문은 AI가 먼저 말을 거는 시점과 빈도, 대화 맥락 활용 범위에 대한 이용자 통제, 오류·환각 시 회복 경험, 그리고 여러 AI 프로덕트가 한 메신저 안에서 충돌하지 않는 일관성이다. 내부 디자인 시스템과 평가 지표는 공개 자료에서 확인되지 않아 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div></div></section><section id="global" class="report-section" aria-labelledby="tab-global" data-panel><h2 id="heading-global" class="visually-hidden">글로벌 분석</h2><div class="report-group"><div class="block block-heading"><h3>국내 중심, 콘텐츠의 글로벌 확장</h3></div><div class="block block-paragraph"><p>이 직무의 대상은 국내 카카오톡 AI 프로덕트이며 근무지는 판교다. 카카오톡 글로벌 MAU와 국내 MAU의 차이는 약 527만 명으로, 메신저 자체는 국내 중심이다. AI 서비스의 해외 출시 국가와 언어별 지표는 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a> <a href="#source-kakao-ir-q3-2026" aria-label="출처 4">[4]</a></span></div></div><div class="block block-paragraph"><p>OpenAI와의 ChatGPT for Kakao 협업처럼 글로벌 AI 기업과의 제휴가 제품 전략의 한 축이다. 자체 모델 Kanana와 외부 모델을 병행하므로, 디자이너는 모델별 능력 차이와 브랜드 경험을 함께 다뤄야 한다.</p><div class="context"> <span class="citations"><a href="#source-kakao-ai" aria-label="출처 7">[7]</a></span></div></div></div></section><section id="hiring" class="report-section" aria-labelledby="tab-hiring" data-panel><h2 id="heading-hiring" class="visually-hidden">채용 전략</h2><div class="report-group"><div class="block block-heading"><h3>회사와 부서의 과제</h3></div><div class="block block-paragraph"><p>카카오톡 및 AI 기반 사용자 경험 디자인 조직의 과제는 기존 메신저 경험을 해치지 않으면서 AI 인터랙션을 자연스럽게 연결하고, 개별 AI 프로덕트 간 일관성과 카카오톡 전체 UX 완성도를 확보하는 것이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>포지션의 역할</h3></div><div class="block block-paragraph"><p>모바일 Product Design 실무 5년 이상, 복잡한 서비스 구조를 사용자 중심 UX로 구체화하는 역량, Claude Code·Codex 및 AI 인터랙티브 프로토타이핑 이해, PO·개발·AI 엔지니어 협업이 자격 요건이다. 생성형 AI/LLM 제품 디자인, Multimodal/Agent UX, 0→1 제품 구축 경험이 우대다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div></div><div class="report-group"><div class="block block-heading"><h3>전형과 미확인</h3></div><div class="block block-paragraph"><p>전형은 서류(포트폴리오 필수) → 과제 → 1차 인터뷰 → 2차 인터뷰 → 처우 협의 → 최종 합격으로 안내된다. 마감일은 저장된 공고 요약 기준 2026-12-31이나, 수집 채널마다 표기가 달라 공식 채용 페이지에서 재확인이 필요하다. 내부 면접 기준표와 조직 인원은 미확인이다.</p><div class="context"> <span class="citations"><a href="#source-kakao-jd" aria-label="출처 3">[3]</a></span></div></div></div></section></div>
+<section class="sources" id="sources" aria-labelledby="heading-sources"><p class="section-kicker">REFERENCES</p><h2 id="heading-sources">출처와 확인 범위</h2><ol class="source-list"><li id="source-kakao-2025"><span class="source-number">[1]</span><div><a href="https://www.kakaocorp.com/page/detail/11931" rel="noreferrer">카카오, 2025년 역대 최대 실적 기록 매출액 8조 991억 원, 영업이익 7,320억 원</a><p>카카오 보도자료 · 발행일 2026-02-12 · 위치 2025년 연간 실적·2026년 전략</p><span class="source-url">https://www.kakaocorp.com/page/detail/11931</span></div></li><li id="source-kakao-q3-2026"><span class="source-number">[2]</span><div><a href="https://www.kakaocorp.com/page/detail/12190" rel="noreferrer">카카오, 2026년 3분기 매출액 2조 867억 원・영업이익 2,403억 원</a><p>카카오 보도자료 · 발행일 2026-11-05 · 위치 2026년 3분기 부문별 실적·카나나 스페이스</p><span class="source-url">https://www.kakaocorp.com/page/detail/12190</span></div></li><li id="source-kakao-jd"><span class="source-number">[3]</span><div><a href="https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55705487" rel="noreferrer">Product Designer (경력)</a><p>카카오 채용 공고 요약본 · 발행일 2026-12-30 · 위치 저장된 JD 요약본 기준 · 마감일 표기 채널별 상이</p><span class="source-url">https://www.saramin.co.kr/zf_user/jobs/view?rec_idx=55705487</span></div></li><li id="source-kakao-ir-q3-2026"><span class="source-number">[4]</span><div><a href="https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6111.pdf" rel="noreferrer">2026년 3분기 실적발표</a><p>카카오 IR · 발행일 2026-11-05 · 위치 카카오톡 국내·글로벌 MAU</p><span class="source-url">https://t1.kakaocdn.net/kakaocorp/admin/ir/results-announcement/6111.pdf</span></div></li><li id="source-kakao-ir"><span class="source-number">[5]</span><div><a href="https://www.kakaocorp.com/ir/financialInformation/consolidatedFinancialStatements?selectedYear=2025" rel="noreferrer">연결 재무 제표</a><p>카카오 투자정보 · 발행일 2026-12-30 · 위치 2024·2025 연결 손익 (확인일)</p><span class="source-url">https://www.kakaocorp.com/ir/financialInformation/consolidatedFinancialStatements?selectedYear=2025</span></div></li><li id="source-kakao-q2-2026"><span class="source-number">[6]</span><div><a href="https://www.kakaocorp.com/page/detail/12096" rel="noreferrer">카카오, 2026년 2분기 매출액 2조 985억 원・영업이익 2,770억 원</a><p>카카오 보도자료 · 발행일 2026-08-06 · 위치 에이전틱 AI 경험 계획</p><span class="source-url">https://www.kakaocorp.com/page/detail/12096</span></div></li><li id="source-kakao-ai"><span class="source-number">[7]</span><div><a href="https://www.kakaocorp.com/page/ai" rel="noreferrer">AI Hub</a><p>카카오 · 발행일 2026-12-30 · 위치 Kanana·ChatGPT for Kakao·PlayMCP 소개 (발행일 미상, 확인일)</p><span class="source-url">https://www.kakaocorp.com/page/ai</span></div></li><li id="source-kakao-toktok"><span class="source-number">[8]</span><div><a href="https://www.kakaocorp.com/page/detail/12228" rel="noreferrer">카카오 컨소시엄, ‘톡톡박사’ 출시</a><p>카카오 보도자료 · 발행일 2026-12-14 · 위치 모두의 AI·공공 에이전트</p><span class="source-url">https://www.kakaocorp.com/page/detail/12228</span></div></li></ol></section>
+</main>
+<footer class="report-footer">이 보고서는 입력 JSON의 본문·수치·출처를 보존하는 오프라인 문서입니다. 미확인 수치는 0으로 대체하지 않습니다. 인쇄 또는 PDF 저장 시 모든 분석 영역이 포함됩니다.</footer>
+</div>
+<script>
+(function () {
+  'use strict';
+  var nav = document.querySelector('.tab-nav');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[data-tab]'));
+  var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('href').slice(1)); });
+  if (!nav || tabs.length !== 4 || panels.some(function (panel) { return !panel; })) return;
+  function activate(index, focus, resetScroll) {
+    tabs.forEach(function (tab, i) {
+      tab.setAttribute('aria-selected', String(i === index));
+      tab.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+    if (focus) tabs[index].focus();
+    // Only deliberate tab selection resets reading position; hash/history restoration stays native.
+    if (resetScroll) window.scrollTo(0, 0);
+  }
+  nav.setAttribute('role', 'tablist');
+  tabs.forEach(function (tab, index) {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[index].id);
+    panels[index].setAttribute('role', 'tabpanel');
+    panels[index].tabIndex = 0;
+    tab.addEventListener('click', function (event) {
+      event.preventDefault();
+      activate(index, false, true);
+      if (window.history && window.history.replaceState) window.history.replaceState(null, '', '#' + panels[index].id);
+    });
+    tab.addEventListener('keydown', function (event) {
+      var next = index;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else if (event.key === ' ' || event.key === 'Enter') next = index;
+      else return;
+      event.preventDefault();
+      activate(next, true, true);
+    });
+  });
+  function activateHash() {
+    if (window.location.hash === "#summary") { activate(0, false); return; }
+    var index = panels.findIndex(function (panel) { return '#' + panel.id === window.location.hash; });
+    if (index >= 0) activate(index, false);
+  }
+  activate(0, false);
+  activateHash();
+  window.addEventListener('hashchange', activateHash);
+}());
+</script>
+</body>
+</html>
+
